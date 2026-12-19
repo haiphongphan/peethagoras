@@ -79,6 +79,180 @@ button:disabled {
   height: 100dvh;
 }
 
+/* Figma: 01 / Main menu (2:2) */
+.main-menu {
+  --art-height: 856;
+  grid-template-rows: calc(112 * var(--px)) minmax(0, 1fr) calc(112 * var(--px));
+}
+
+.screen-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 calc(76 * var(--px));
+  background: var(--navy);
+  color: var(--cream);
+  font-size: calc(20 * var(--px));
+  line-height: normal;
+  white-space: pre;
+}
+
+.screen-bar .mint {
+  color: var(--mint);
+}
+
+.menu-motto {
+  color: var(--pee);
+  font-size: calc(22 * var(--px));
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--px));
+  font: 600 calc(30 * var(--px)) / normal var(--font-title);
+  text-transform: uppercase;
+}
+
+.brand-lockup img {
+  width: calc(52 * var(--px));
+}
+
+/* Graph paper with a line every 40 design pixels, lined up with the art in the middle. */
+.paper-stage {
+  --line: #eadfc7 calc(1.5 * var(--px)), transparent 0;
+  display: grid;
+  place-content: center;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, var(--line)) calc(50% + 20 * var(--px) - 0.75 * var(--px)) 0 / calc(40 * var(--px)) 100%,
+    linear-gradient(var(--line)) 0 calc(-0.75 * var(--px)) / 100% calc(40 * var(--px));
+}
+
+.stage-art {
+  position: relative;
+  width: calc(1920 * var(--px));
+  height: calc(var(--art-height) * var(--px));
+}
+
+.stage-art > * {
+  position: absolute;
+  margin: 0;
+}
+
+.sticker-field {
+  top: calc(84 * var(--px));
+  left: calc(1080 * var(--px));
+  width: calc(743 * var(--px));
+  height: calc(689 * var(--px));
+  border-radius: calc(130 * var(--px));
+  background: #fce7a8;
+}
+
+.sticker-field img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.menu-illustration {
+  top: calc(82 * var(--px));
+  left: calc(1015 * var(--px));
+  width: calc(820 * var(--px));
+  height: calc(690 * var(--px));
+}
+
+.menu-badge {
+  top: calc(80 * var(--px));
+  left: calc(111 * var(--px));
+  padding: calc(8 * var(--px)) calc(17 * var(--px));
+  border: calc(2 * var(--px)) solid var(--navy);
+  border-radius: calc(18 * var(--px));
+  background: #cff1df;
+  font-size: calc(20 * var(--px));
+  line-height: normal;
+  white-space: pre;
+}
+
+.wordmark {
+  top: calc(123 * var(--px));
+  left: calc(88 * var(--px));
+}
+
+.wordmark img {
+  display: block;
+  width: calc(780 * var(--px));
+  height: calc(375 * var(--px));
+}
+
+.sine-wave {
+  top: calc(307 * var(--px));
+  left: calc(90 * var(--px));
+  width: calc(740 * var(--px));
+  height: calc(116 * var(--px));
+}
+
+.tagline {
+  top: calc(464 * var(--px));
+  left: calc(113 * var(--px));
+  font: 600 calc(34 * var(--px)) / normal var(--font-title);
+  white-space: nowrap;
+}
+
+.menu-actions {
+  top: calc(541 * var(--px));
+  left: calc(112 * var(--px));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(17 * var(--px)) calc(16 * var(--px));
+  width: calc(514 * var(--px));
+}
+
+.menu-actions .button {
+  width: auto;
+  height: calc(67 * var(--px));
+  white-space: pre;
+}
+
+.menu-actions .play-button {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(14 * var(--px));
+  height: calc(78 * var(--px));
+}
+
+.play-button svg {
+  width: calc(24 * var(--px));
+}
+
+.menu-actions .settings-button {
+  grid-column: 1 / -1;
+  height: calc(64 * var(--px));
+}
+
+.mascot-callout {
+  /* Center of the rotated label */
+  top: calc(141.9 * var(--px));
+  left: calc(1527.6 * var(--px));
+  padding: calc(8 * var(--px)) calc(18 * var(--px));
+  transform: translate(-50%, -50%) rotate(7deg);
+  border: calc(2 * var(--px)) solid var(--navy);
+  border-radius: calc(12 * var(--px));
+  background: var(--cream);
+  font-size: calc(17 * var(--px));
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.speech-bubble {
+  top: calc(123.87 * var(--px));
+  left: calc(890 * var(--px));
+  width: calc(263 * var(--px));
+  height: calc(156 * var(--px));
+}
+
 /* Figma: 03 / Gameplay (2:15) */
 .gameplay {
   /* Whole pixels, because a fractional offset would blur the canvas. */

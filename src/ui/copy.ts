@@ -1,14 +1,26 @@
-import type { Difficulty, LoseReason, Simulation } from '../engine/types.ts'
+import type { Difficulty, Level, LoseReason, Simulation } from '../engine/types.ts'
 
 /** Player-facing English copy. Source: docs/ART_DIRECTION.md > Copy glossary. */
 export const COPY = {
+  gameName: 'Peethagoras',
+  tagline: 'Math, but make it piss.',
+  // The wide gaps here and below are part of the Figma layout.
+  menuHeader: 'A PISSING CONTEST     /     BUT WITH MATH',
+  menuBadge: '01   /   BLADDER ARCADE',
+  play: 'Play',
+  levelEditor: 'Level Editor',
+  leaderboard: 'Leaderboard',
+  settings: 'Settings',
+  speechBubble: 'GOTTA PEE!!!',
+  mascotCallout: 'THE GOLDEN THRONE',
+  menuFooter: '✦   AIM WITH ALGEBRA, NOT WITH HOPE',
+  footer: "DON'T PISS ON THE CRATES.",
   gridOn: 'GRID ON',
   gridOff: 'GRID OFF',
   gridTooltip: 'Real ones eyeball it.',
   energy: 'BLADDER PRESSURE',
   world: 'WORLD',
   boss: 'BOSS',
-  // The wide gaps are part of the Figma layout.
   inputLabel: '01   /   WRITE YOUR PEE FUNCTION',
   preview: 'PREVIEW',
   clear: 'Clear',
@@ -24,6 +36,11 @@ export const WORLD_NAMES: Record<number, string> = {
   2: 'Street Beer Bar',
   3: 'City Park',
   4: 'Stadium',
+}
+
+/** Menu footer: "4 WORLDS   /   20 PUZZLES". */
+export function contentText(levels: readonly Level[]): string {
+  return `${new Set(levels.map(({ world }) => world)).size} WORLDS   /   ${levels.length} PUZZLES`
 }
 
 /** Rank and tier as on the Figma maps: "#7 EASY", "#10 MEDIUM BOSS". */

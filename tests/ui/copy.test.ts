@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { getLevel, LEVELS } from '../../src/levels/index.ts'
-import { loseText, tierText } from '../../src/ui/copy.ts'
+import { contentText, loseText, tierText } from '../../src/ui/copy.ts'
 import { makeLevel, shoot } from '../helpers.ts'
+
+it('contentText counts worlds and levels', () => expect(contentText(LEVELS)).toBe('4 WORLDS   /   20 PUZZLES'))
 
 describe('tierText', () => {
   it.each([
