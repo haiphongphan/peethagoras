@@ -1,0 +1,269 @@
+@font-face {
+  font-family: 'Fredoka';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/fredoka-600-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/jetbrains-mono-500-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/jetbrains-mono-500-vietnamese.woff2') format('woff2');
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304,
+    U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* Tokens from docs/ART_DIRECTION.md. src/render/themes.ts holds the canvas copy. */
+:root {
+  --navy: #1d3557;
+  --cream: #fffbee;
+  --teal: #2ec4b6;
+  --coral: #ff6b6b;
+  --crate: #e5484d;
+  --pee: #ffd52e;
+  --switch-off: #cbd5e1;
+  --page: #fff3de;
+  --font-title: 'Fredoka', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--navy);
+  font: 500 16px/1.32 var(--font-mono);
+  /* Without this macOS draws text bolder than Figma does. */
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.game {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100dvh;
+}
+
+/* The stage is the 1280 x 900 design canvas, scaled uniformly to fit. */
+.stage-area {
+  container-type: size;
+  display: grid;
+  /* Not centered vertically: a fractional offset would blur the canvas. */
+  place-items: start center;
+}
+
+.stage {
+  container-type: inline-size;
+  position: relative;
+  width: min(100cqw, 100cqh * 1280 / 900);
+  aspect-ratio: 1280 / 900;
+}
+
+/* One design pixel */
+.stage > * {
+  --px: calc(100cqw / 1280);
+}
+
+.playfield {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: calc(24 * var(--px));
+  height: calc(90 * var(--px));
+  padding: 0 calc(28 * var(--px));
+  background: var(--navy);
+  color: var(--cream);
+  font-size: calc(17 * var(--px));
+}
+
+.hud h1 {
+  margin: 0;
+  font: 600 calc(34 * var(--px)) var(--font-title);
+}
+
+.hud-energy {
+  margin-left: auto;
+}
+
+.hud-energy b {
+  color: var(--pee);
+  font-weight: 500;
+}
+
+.level-switcher {
+  padding: calc(8 * var(--px)) calc(12 * var(--px));
+  border: 0;
+  border-radius: calc(10 * var(--px));
+  background: var(--teal);
+  color: var(--navy);
+}
+
+/* Figma: Toggle / Grid (15:196) */
+.grid-toggle {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--px));
+  height: calc(52 * var(--px));
+  padding: 0 calc(10 * var(--px)) 0 calc(14 * var(--px));
+  border: calc(3 * var(--px)) solid var(--navy);
+  border-radius: calc(14 * var(--px));
+  background: var(--cream);
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.grid-toggle-icon {
+  width: calc(26 * var(--px));
+}
+
+.grid-toggle-switch {
+  width: calc(44 * var(--px));
+}
+
+.shot-result {
+  position: absolute;
+  top: calc(190 * var(--px));
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: calc(4 * var(--px));
+  padding: calc(14 * var(--px)) calc(28 * var(--px));
+  transform: translateX(-50%);
+  border: calc(3 * var(--px)) solid var(--navy);
+  border-radius: calc(14 * var(--px));
+  background: var(--cream);
+  font-size: calc(17 * var(--px));
+  white-space: nowrap;
+}
+
+.shot-result strong {
+  font: 600 calc(34 * var(--px)) var(--font-title);
+}
+
+.shot-result.won {
+  background: var(--pee);
+}
+
+.shot-result.lost strong {
+  color: var(--crate);
+}
+
+.stars {
+  font-size: calc(28 * var(--px));
+}
+
+.controls {
+  padding: 14px 28px;
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.formula {
+  max-width: 1224px;
+  margin: 0 auto;
+}
+
+.formula-label {
+  font-size: 13px;
+}
+
+.formula-row {
+  display: flex;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.formula-field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--navy);
+  font-size: 22px;
+}
+
+.formula-field span {
+  white-space: nowrap;
+}
+
+.formula-field:focus-within {
+  outline: 3px solid var(--teal);
+}
+
+.formula-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  outline: 0;
+  background: none;
+}
+
+.piss-button {
+  padding: 0 44px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--pee);
+  color: var(--navy);
+  font: 600 22px var(--font-title);
+}
+
+.piss-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.formula-feedback {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 34px;
+  margin-top: 6px;
+}
+
+.formula-preview-label {
+  color: var(--pee);
+  font-size: 12px;
+}
+
+.formula-error {
+  color: var(--coral);
+  font-size: 14px;
+}

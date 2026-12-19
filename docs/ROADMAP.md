@@ -17,9 +17,9 @@ Each milestone ends with: `npm run build && npm run test` green, plus a short su
 
 ## M2 — Playable playfield that matches the Figma maps
 - Canvas at 1280×900 design resolution with the mapping from `docs/FIGMA.md` (`px = 150 + 54x`, `py = 660 − 54y`), uniform scale to fit
-- World themes, grid (with the on/off toggle: HUD `GRID` button + key `G`, saved in `store/settings.ts`), axis labels, ground strip; obstacles drawn in code per `docs/ART_DIRECTION.md` (sprite table)
+- World themes, coordinate system (grid, axes, labels; one on/off toggle: HUD `GRID` button + key `G`, saved in `store/settings.ts`), ground strip; obstacles drawn in code per `docs/ART_DIRECTION.md` (sprite table)
 - Export the 10 components of the Figma "Map kit" (`7:295`) as SVG into `src/assets/sprites/`; draw mascot + stool + puddle, targets, collectibles from them
-- Formula input + **PISS!** button, dashed typing preview limited to `difficulty.previewUnits`, stream animation (3-stroke yellow ribbon, drips, splash), win/lose text
+- Formula input + **PISS!** button, no curve preview while typing, stream animation (3-stroke yellow ribbon, drips, splash), win/lose text
 - Level switcher dropdown; use `/figma-map <id>` to compare each level with its Figma frame
 
 ## M3 — Figma UI

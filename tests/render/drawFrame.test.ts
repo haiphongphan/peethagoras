@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest'
+import { LEVELS, getLevel } from '../../src/levels/index.ts'
+import type { Ctx } from '../../src/render/canvas.ts'
+import { drawFrame } from '../../src/render/drawFrame.ts'
+import type { Scene } from '../../src/render/drawFrame.ts'
+import { drawAxes, drawAxisLabels, drawGrid } from '../../src/render/drawGrid.ts'
+import { CIRCLE_SPRITES, RECT_SPRITES } from '../../src/render/drawObstacles.ts'
+import { createPlayback } from '../../src/render/playback.ts'
+import { getTheme } from '../../src/render/themes.ts'
+import { shoot } from '../helpers.ts'
+import { fakeSprites, recordingContext } from './fakeCanvas.ts'
+import type { Call } from './fakeCanvas.ts'
+
+function frame(scene: Partial<Scene> & Pick<Scene, 'level'>): Call[] {
+  const { ctx, calls } = recordingContext()
+  drawFrame(ctx, fakeSprites, { gridOn: true, shot: null, ...scene })
+  return calls
+}
+
+const images = (calls: Call[]): unknown[] => calls.filter(({ name }) => name === 'drawImage').map(({ args }) => args[0])
+const texts = (calls: Call[]): unknown[] => calls.filter(({ name }) => name === 'fillText').map(({ args }) => args[0])
+
+describe('every level', () => {
+  it.each(LEVELS.map((level) => [level.id, level] as const))('%s has a drawing for all its obstacles', (_, level) => {
+    for (const { type, sprite } of level.obstacles) {
+      expect(type === 'rect' ? RECT_SPRITES : CIRCLE_SPRITES).toHaveProperty(sprite)
+    }
+  })
+
+  it.each(LEVELS.map((level) => [level.id, level] as const))('%s never shows its solution', (_, level) => {
+    const shown = texts(frame({ level })).join('\n')
+    expect(shown).not.toContain('SOLUTION')
+    expect(shown).not.toContain('f(x)')
+  })
+})
+
+describe('GRID toggle', () => {
+  /** `calls` without the given run of calls, which must be in there. */
+  function without(calls: Call[], draw: (ctx: Ctx) => void): Call[] {
+    const { ctx, calls: layer } = recordingContext()
+    draw(ctx)
+    const start = calls.findIndex((_, i) => JSON.stringify(calls.slice(i, i + layer.length)) === JSON.stringify(layer))
+    expect(start).toBeGreaterThan(0)
+    return [...calls.slice(0, start), ...calls.slice(start + layer.length)]
+  }
+
+  it.each(['1-5', '2-4', '3-1', '4-5'])('off in %s hides grid, axes and numbers, and nothing else', (id) => {
+    const level = getLevel(id)
+    let calls = frame({ level, gridOn: true })
+    calls = without(calls, (ctx) => drawGrid(ctx, getTheme(level.world)))
+    calls = without(calls, drawAxes)
+    calls = without(calls, drawAxisLabels)
+    expect(calls).toEqual(frame({ level, gridOn: false }))
+  })
+
+  it('off leaves no numbers on the playfield', () => {
+    expect(texts(frame({ level: getLevel('1-1'), gridOn: false }))).toEqual([])
+  })
+})
+
+describe('shot', () => {
+  const level = getLevel('2-4')
+  const playback = createPlayback(level, shoot(level, level.solution))
+
+  it('hides a roll once the stream has picked it up', () => {
+    const [pickup] = playback.pickups
+    expect(images(frame({ level, shot: { playback, elapsed: pickup! - 0.01 } }))).toContain('paper')
+    expect(images(frame({ level, shot: { playback, elapsed: pickup! + 0.01 } }))).not.toContain('paper')
+  })
+
+  it('keeps the moving target where it was when the stream stopped', () => {
+    const boss = getLevel('4-5')
+    const shot = createPlayback(boss, shoot(boss, boss.solution))
+    const targetAt = (elapsed: number) =>
+      frame({ level: boss, shot: { playback: shot, elapsed } })
+        .filter(({ name, args }) => name === 'drawImage' && args[0] === 'golden-toilet')
+        .at(-1)
+    expect(targetAt(shot.duration + 5)).toEqual(targetAt(shot.duration))
+    expect(targetAt(0)).not.toEqual(targetAt(1))
+  })
+})
+
+describe('wind', () => {
+  it('is shown as a formula, as on the Figma map', () => {
+    expect(texts(frame({ level: getLevel('4-1') }))).toContain('WIND  y += -0.05x^2')
+  })
+})

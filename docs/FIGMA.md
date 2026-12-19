@@ -44,7 +44,7 @@ The same ids are in `src/levels/figma-nodes.json`.
 
 ### Map frame anatomy (layer names)
 
-- `Background · grid · ground`: world theme, 1-unit grid, axes, ground strip. Locked. In the game the grid lines are a separate layer that the player can toggle (see `docs/GAME_RULES.md > Grid toggle`).
+- `Background · grid · ground`: world theme, 1-unit grid, axes, ground strip. Locked. In the game the grid lines, axes and labels are separate layers that the player can toggle together (see `docs/GAME_RULES.md > Grid toggle`).
 - `Axis labels`
 - `Obstacles`: one vector per obstacle, named `Obstacle / <sprite>`, at exact level coordinates.
 - `Modifiers`: wind arrows + chip, mirror, spinning fan column, moving-target ghosts.

@@ -1,0 +1,56 @@
+import { beforeEach, describe, expect, it } from 'vitest'
+import { LEVELS } from '../../src/levels/index.ts'
+import { useGame } from '../../src/store/game.ts'
+import { useSettings } from '../../src/store/settings.ts'
+
+const game = () => useGame.getState()
+
+describe('game', () => {
+  beforeEach(() => game().selectLevel('1-5'))
+
+  it('fires the typed formula', () => {
+    game().setExpr('4x/15')
+    game().fire()
+    expect(game().shot).toMatchObject({ simulation: { result: 'win' }, stars: 3 })
+    expect(game().shotDone).toBe(false)
+  })
+
+  it.each(['', 'x +', 'x + 1'])('does not fire %o', (expr) => {
+    game().setExpr(expr)
+    game().fire()
+    expect(game().shot).toBeNull()
+  })
+
+  it('ignores a second shot while the stream is still running', () => {
+    game().setExpr('0')
+    game().fire()
+    const first = game().shot
+    game().fire()
+    expect(game().shot).toBe(first)
+    game().finishShot()
+    game().fire()
+    expect(game().shot).not.toBe(first)
+  })
+
+  it('goes back to aiming when the formula or the level changes', () => {
+    for (const change of [() => game().setExpr('x'), () => game().selectLevel('2-4')]) {
+      game().setExpr('0')
+      game().fire()
+      change()
+      expect(game()).toMatchObject({ shot: null, shotDone: false })
+    }
+  })
+
+  it('gives the same result with the grid on and off', () => {
+    const play = () =>
+      LEVELS.map(({ id, solution }) => {
+        game().selectLevel(id)
+        game().setExpr(solution)
+        game().fire()
+        return game().shot
+      })
+    const before = play()
+    useSettings.getState().toggleGrid()
+    expect(play()).toEqual(before)
+  })
+})

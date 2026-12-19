@@ -1,0 +1,37 @@
+<svg width="180" height="160" viewBox="0 0 180 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Target/Toilet">
+<g id="Generated illustration">
+<g id="tank">
+<path id="Vector" d="M129 43H160V104H126L129 43Z" fill="white" stroke-width="4" stroke-linejoin="round" stroke="#1D3557"/>
+<path id="Vector_2" d="M150 46H158V102H130L132 91H150V46Z" fill="#DFE9EE"/>
+<path id="Vector_3" d="M127 37H162C164.667 37 166 38.3333 166 41V46H125V41C125 38.3333 125.667 37 127 37Z" fill="white" stroke-width="4" stroke-linejoin="round" stroke="#1D3557"/>
+<path id="Vector_4" d="M143 56H154V61H143C140.333 61 139 60.1667 139 58.5C139 56.8333 140.333 56 143 56Z" fill="#B9CBD4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D3557"/>
+</g>
+<g id="raised-lid">
+<path id="Vector_5" d="M116 81L103 27C101.667 19.6667 103.667 15 109 13C115 11 119.333 14 122 22L136 77L116 81Z" fill="white" stroke-width="4" stroke-linejoin="round" stroke="#1D3557"/>
+<path id="Vector_6" d="M118 75L107 28C105.667 22.6667 106.667 19.6667 110 19C112.667 18.3333 114.667 20.3333 116 25L129 75H118Z" fill="#DFE9EE"/>
+<path id="Vector_7" d="M116 76H136V85H116V76Z" fill="#B9CBD4" stroke-width="3" stroke-linejoin="round" stroke="#1D3557"/>
+</g>
+<g id="porcelain-base">
+<path id="Vector_8" d="M25 85H141C143.667 97.6667 139.667 108 129 116L128 133L138 141V148H65V141L74 133L75 121C48.3333 120.333 32.3333 112 27 96L25 85Z" fill="white" stroke-width="4" stroke-linejoin="round" stroke="#1D3557"/>
+<path id="Vector_9" d="M130 94H140C139.333 102.667 134.333 109.333 125 114L124 135L133 143H82L87 135V117C67.6667 118.333 53.3333 114.333 44 105C66 114.333 87.6667 115.333 109 108C117 104.667 124 100 130 94Z" fill="#DFE9EE"/>
+<path id="Vector_10" d="M76 122C86 123.333 95 122.333 103 119M67 141H123" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D3557"/>
+<path id="Vector_11" d="M39 99C43.6667 105 50 109 58 111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+<g id="bowl-and-seat">
+<path id="Vector_12" d="M22 82C22 71.3333 42 65.6667 82 65C122 65 142.667 70.6667 144 82V88C142 99.3333 121.667 105 83 105C45 104.333 24.6667 98.6667 22 88V82Z" fill="#DFE9EE" stroke-width="4" stroke-linejoin="round" stroke="#1D3557"/>
+<path id="Vector_13" d="M83 98C116.689 98 144 90.3888 144 81C144 71.6112 116.689 64 83 64C49.3106 64 22 71.6112 22 81C22 90.3888 49.3106 98 83 98Z" fill="white" stroke-width="4" stroke-linejoin="round" stroke="#1D3557"/>
+<path id="Vector_14" d="M82 91C107.405 91 128 86.0751 128 80C128 73.9249 107.405 69 82 69C56.5949 69 36 73.9249 36 80C36 86.0751 56.5949 91 82 91Z" fill="#FFD52E" stroke-width="3" stroke-linejoin="round" stroke="#1D3557"/>
+<path id="Vector_15" d="M44 80C46.6667 75.3333 59.3333 73 82 73C104.667 73 117.667 75.3333 121 80C116.333 83.3333 103.667 85.3333 83 86C63 86 50 84 44 80Z" fill="#CBD9DE"/>
+<path id="Vector_16" d="M44 80C46.6667 75.3333 59.3333 73 82 73C104.667 73 117.667 75.3333 121 80C110.333 78 97.3333 77 82 77C66.6667 77 54 78 44 80Z" fill="#8FA9B5"/>
+<path id="Vector_17" d="M43 88L47 90M112 88L108 90" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFD52E"/>
+<path id="Vector_18" d="M38 97L43 98M120 96L125 95" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#BAC5B1"/>
+</g>
+<g id="stink-lines">
+<path id="Vector_19" d="M46 62C35 53 54 48 46 37C42 32 42 28 46 23" stroke-width="4" stroke-linecap="round" stroke="#8DB33A"/>
+<path id="Vector_20" d="M69 57C82 46 61 40 71 28C76 22 74 17 70 12" stroke-width="4" stroke-linecap="round" stroke="#8DB33A"/>
+<path id="Vector_21" d="M91 62C83 54 97 48 91 40" stroke-width="4" stroke-linecap="round" stroke="#8DB33A"/>
+</g>
+</g>
+</g>
+</svg>
