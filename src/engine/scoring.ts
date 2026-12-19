@@ -7,6 +7,11 @@ export function formulaLength(expr: string): number {
   return expr.replace(/\s/g, '').length
 }
 
+/** Share of the bladder that is left after the shot, from 0 to 1. A win may overshoot the budget a little. */
+export function energyLeft(level: Level, { energyUsed }: Simulation): number {
+  return Math.max(0, 1 - energyUsed / level.energy)
+}
+
 export function countStars(level: Level, simulation: Simulation, expr: string): Stars {
   if (simulation.result !== 'win') return 0
   if (simulation.energyUsed > level.stars.energy2) return 1

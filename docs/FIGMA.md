@@ -19,6 +19,8 @@ Build a node link like this: `https://www.figma.com/design/9jROIdG2uN2M10oDOCwJR
 | UI kit (Button Primary / Secondary / Accent, stars, energy bar, **Toggle / Grid** On/Off `15:196`) | `2:57472` |
 | Grid toggle instance in the gameplay HUD (next to Pause) | `15:197` |
 
+The pause button in `03 / Gameplay` is not in the game: its place shows the tier chip from the map headers (`#7 EASY`, coral for bosses). The yellow `#FFD93D` on Page 1 is `--pee` (`#FFD52E`) in the game.
+
 Layers named `OLD … (hidden)` are the old water-gun mascots. Ignore them.
 
 Note: the playfield drawn inside `03 / Gameplay` uses a compressed x axis (it was a mockup). **The real playfield layout comes from the Maps page below.** Use the Gameplay screen only for the HUD, header, footer, input, and buttons.

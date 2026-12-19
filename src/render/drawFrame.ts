@@ -1,4 +1,6 @@
 import type { Level } from '../engine/types.ts'
+import { DESIGN_VIEW } from './camera.ts'
+import type { View } from './camera.ts'
 import type { Ctx } from './canvas.ts'
 import { drawBackdrop, drawGround } from './drawBackground.ts'
 import { drawAxes, drawAxisLabels, drawGrid } from './drawGrid.ts'
@@ -20,17 +22,22 @@ export interface Scene {
 }
 
 /** Draws one frame in design pixels. Layer order follows the Figma map frames. */
-export function drawFrame(ctx: Ctx, sprites: Sprites, { level, gridOn, shot }: Scene): void {
+export function drawFrame(
+  ctx: Ctx,
+  sprites: Sprites,
+  { level, gridOn, shot }: Scene,
+  view: View = DESIGN_VIEW,
+): void {
   const theme = getTheme(level.world)
   // Level time stands still before the shot and after the stream stops.
   const t = shot ? Math.min(shot.elapsed, shot.playback.duration) : 0
 
-  drawBackdrop(ctx, level.world, theme)
+  drawBackdrop(ctx, level.world, theme, view)
   if (gridOn) {
     drawGrid(ctx, theme)
     drawAxes(ctx)
   }
-  drawGround(ctx, level.world, theme)
+  drawGround(ctx, level.world, theme, view)
   if (gridOn) drawAxisLabels(ctx)
   for (const obstacle of level.obstacles) drawObstacle(ctx, obstacle)
   drawModifiers(ctx, sprites, level, t)

@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { getLevel, LEVELS } from '../../src/levels/index.ts'
-import { loseText } from '../../src/ui/copy.ts'
+import { loseText, tierText } from '../../src/ui/copy.ts'
 import { makeLevel, shoot } from '../helpers.ts'
+
+describe('tierText', () => {
+  it.each([
+    ['1-1', '#1 TUTORIAL'],
+    ['2-2', '#7 EASY'],
+    ['2-5', '#10 MEDIUM BOSS'],
+    ['4-5', '#20 FINAL BOSS'],
+  ])('%s: %s', (id, text) => expect(tierText(getLevel(id).difficulty)).toBe(text))
+})
 
 describe('loseText', () => {
   it('says what was hit and where', () => {

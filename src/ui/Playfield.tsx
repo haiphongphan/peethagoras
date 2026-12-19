@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { fitCamera } from '../render/camera.ts'
+import { fitCamera, visibleView } from '../render/camera.ts'
 import { drawFrame } from '../render/drawFrame.ts'
 import type { Scene } from '../render/drawFrame.ts'
 import { createPlayback } from '../render/playback.ts'
@@ -38,11 +38,15 @@ function fitToDisplay(canvas: HTMLCanvasElement): void {
 function render(canvas: HTMLCanvasElement, sprites: Sprites, scene: Scene): void {
   const ctx = canvas.getContext('2d')
   if (!ctx) return
-  const { scale, offsetX, offsetY } = fitCamera(canvas.width, canvas.height)
+  const { width, height } = canvas
+  // Not laid out yet
+  if (width === 0 || height === 0) return
+  const camera = fitCamera(width, height)
+  const { scale, offsetX, offsetY } = camera
   ctx.setTransform(1, 0, 0, 1, 0, 0)
-  ctx.clearRect(0, 0, canvas.width, canvas.height)
+  ctx.clearRect(0, 0, width, height)
   ctx.setTransform(scale, 0, 0, scale, offsetX, offsetY)
-  drawFrame(ctx, sprites, scene)
+  drawFrame(ctx, sprites, scene, visibleView(camera, width, height))
 }
 
 export default function Playfield() {

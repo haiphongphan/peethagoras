@@ -29,7 +29,10 @@
   --crate: #e5484d;
   --pee: #ffd52e;
   --switch-off: #cbd5e1;
-  --page: #fff3de;
+  /* From the Figma UI screens (Page 1) */
+  --mint: #bfe8dd;
+  --panel-border: #c9ba9d;
+  --page: #fff4da;
   --font-title: 'Fredoka', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
@@ -59,76 +62,159 @@ select {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: not-allowed;
+}
+
 :focus-visible {
   outline: 3px solid var(--teal);
   outline-offset: 2px;
 }
 
-.game {
+/* Every Figma screen is a 1920 x 1080 frame. The bars stretch sideways, the stage takes the rest. */
+.screen {
+  /* One design pixel */
+  --px: calc(min(100vw, 100dvh * 1920 / 1080) / 1920);
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
   height: 100dvh;
 }
 
-/* The stage is the 1280 x 900 design canvas, scaled uniformly to fit. */
-.stage-area {
-  container-type: size;
-  display: grid;
-  /* Not centered vertically: a fractional offset would blur the canvas. */
-  place-items: start center;
+/* Figma: 03 / Gameplay (2:15) */
+.gameplay {
+  /* Whole pixels, because a fractional offset would blur the canvas. */
+  grid-template-rows: round(128 * var(--px), 1px) minmax(0, 1fr) round(260 * var(--px), 1px);
 }
 
-.stage {
-  container-type: inline-size;
-  position: relative;
-  width: min(100cqw, 100cqh * 1280 / 900);
-  aspect-ratio: 1280 / 900;
-}
-
-/* One design pixel */
-.stage > * {
-  --px: calc(100cqw / 1280);
-}
-
-.playfield {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.hud {
-  position: absolute;
-  inset: 0 0 auto;
+.gameplay-header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: calc(24 * var(--px));
-  height: calc(90 * var(--px));
-  padding: 0 calc(28 * var(--px));
+  padding: 0 calc(63 * var(--px));
   background: var(--navy);
   color: var(--cream);
-  font-size: calc(17 * var(--px));
+  white-space: nowrap;
 }
 
-.hud h1 {
-  margin: 0;
-  font: 600 calc(34 * var(--px)) var(--font-title);
+.level-identity {
+  display: flex;
+  align-items: center;
+  gap: calc(22 * var(--px));
 }
 
-.hud-energy {
-  margin-left: auto;
-}
-
-.hud-energy b {
-  color: var(--pee);
-  font-weight: 500;
-}
-
-.level-switcher {
-  padding: calc(8 * var(--px)) calc(12 * var(--px));
-  border: 0;
-  border-radius: calc(10 * var(--px));
+.stage-number {
+  position: relative;
+  padding: calc(9 * var(--px)) calc(18 * var(--px));
+  border-radius: calc(15 * var(--px));
   background: var(--teal);
   color: var(--navy);
+  font: 600 calc(35 * var(--px)) / normal var(--font-title);
+}
+
+.stage-number select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font: 500 16px var(--font-mono);
+}
+
+.stage-number:focus-within {
+  outline: 3px solid var(--cream);
+  outline-offset: 2px;
+}
+
+.level-title {
+  display: grid;
+  gap: calc(2 * var(--px));
+}
+
+.level-title p {
+  margin: 0;
+  color: var(--mint);
+  font-size: calc(17 * var(--px));
+  line-height: normal;
+  text-transform: uppercase;
+  white-space: pre;
+}
+
+.level-title h1 {
+  margin: 0;
+  font: 600 calc(46 * var(--px)) / normal var(--font-title);
+}
+
+.level-status {
+  display: flex;
+  align-items: center;
+  gap: calc(62 * var(--px));
+}
+
+.energy {
+  display: grid;
+  justify-items: center;
+  gap: calc(2 * var(--px));
+}
+
+.energy-label {
+  display: flex;
+  gap: calc(40 * var(--px));
+  font-size: calc(19 * var(--px));
+  line-height: normal;
+}
+
+.energy-percent {
+  color: var(--pee);
+}
+
+.energy-bar {
+  position: relative;
+  width: calc(350 * var(--px));
+  height: calc(48 * var(--px));
+}
+
+.energy-bar > *,
+.energy-liquid {
+  position: absolute;
+}
+
+.energy-track,
+.energy-clip {
+  top: calc(4 * var(--px));
+  left: calc(3 * var(--px));
+  width: calc(344 * var(--px));
+  height: calc(40 * var(--px));
+}
+
+.energy-clip {
+  overflow: hidden;
+  border-radius: calc(20 * var(--px));
+}
+
+.energy-liquid {
+  top: calc(5.43 * var(--px));
+  left: calc(-3 * var(--px));
+  --level: calc(350 * var(--px) * var(--energy-left));
+  /* Cut off rather than squeezed below the 78% of the Figma drawing, so that the bubbles stay round. */
+  width: max(274 * var(--px), var(--level));
+  height: calc(38.57 * var(--px));
+  clip-path: inset(0 calc(100% - var(--level)) 0 0);
+}
+
+.energy-outline {
+  top: calc(2.5 * var(--px));
+  left: calc(1.5 * var(--px));
+  width: calc(347 * var(--px));
+  height: calc(43 * var(--px));
+}
+
+.star-slots {
+  display: flex;
+  gap: calc(7 * var(--px));
+}
+
+.star-slots img {
+  width: calc(48 * var(--px));
+  height: calc(48 * var(--px));
 }
 
 /* Figma: Toggle / Grid (15:196) */
@@ -142,6 +228,7 @@ select {
   border-radius: calc(14 * var(--px));
   background: var(--cream);
   color: var(--navy);
+  font-size: calc(17 * var(--px));
   white-space: nowrap;
 }
 
@@ -153,9 +240,42 @@ select {
   width: calc(44 * var(--px));
 }
 
+.tier-chip {
+  padding: calc(8 * var(--px)) calc(16 * var(--px));
+  border-radius: calc(10 * var(--px));
+  background: var(--teal);
+  color: var(--navy);
+  font-size: calc(17 * var(--px));
+  line-height: normal;
+}
+
+.tier-chip.boss {
+  background: var(--coral);
+}
+
+.stage {
+  padding: round(22 * var(--px), 1px) round(62 * var(--px), 1px) round(15 * var(--px), 1px);
+}
+
+/* Figma: Notebook playfield (2:57579) */
+.notebook {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border: calc(2.5 * var(--px)) solid var(--panel-border);
+  border-radius: calc(24 * var(--px));
+  background: var(--cream);
+}
+
+.playfield {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .shot-result {
   position: absolute;
-  top: calc(190 * var(--px));
+  top: calc(80 * var(--px));
   left: 50%;
   display: grid;
   justify-items: center;
@@ -165,12 +285,12 @@ select {
   border: calc(3 * var(--px)) solid var(--navy);
   border-radius: calc(14 * var(--px));
   background: var(--cream);
-  font-size: calc(17 * var(--px));
+  font-size: calc(19 * var(--px));
   white-space: nowrap;
 }
 
 .shot-result strong {
-  font: 600 calc(34 * var(--px)) var(--font-title);
+  font: 600 calc(35 * var(--px)) var(--font-title);
 }
 
 .shot-result.won {
@@ -185,38 +305,45 @@ select {
   font-size: calc(28 * var(--px));
 }
 
-.controls {
-  padding: 14px 28px;
+.gameplay-footer {
+  display: grid;
+  align-items: center;
+  padding: 0 calc(62 * var(--px));
   background: var(--navy);
   color: var(--cream);
 }
 
 .formula {
-  max-width: 1224px;
-  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: calc(24 * var(--px));
+}
+
+/* Figma: Equation editor (2:57690) */
+.formula-editor {
+  flex: 1;
+  display: grid;
+  gap: calc(11 * var(--px));
+  min-width: 0;
 }
 
 .formula-label {
-  font-size: 13px;
-}
-
-.formula-row {
-  display: flex;
-  gap: 18px;
-  margin-top: 6px;
+  color: var(--mint);
+  font-size: calc(19 * var(--px));
+  line-height: normal;
+  white-space: pre;
 }
 
 .formula-field {
-  flex: 1;
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-width: 0;
-  padding: 0 16px;
-  border-radius: 10px;
+  gap: 1ch;
+  padding: calc(13 * var(--px)) calc(23 * var(--px));
+  border-radius: calc(19 * var(--px));
   background: var(--cream);
   color: var(--navy);
-  font-size: 22px;
+  font-size: calc(39 * var(--px));
+  line-height: normal;
 }
 
 .formula-field span {
@@ -230,40 +357,63 @@ select {
 .formula-field input {
   flex: 1;
   min-width: 0;
-  padding: 10px 0;
+  padding: 0;
   border: 0;
   outline: 0;
   background: none;
 }
 
-.piss-button {
-  padding: 0 44px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--pee);
-  color: var(--navy);
-  font: 600 22px var(--font-title);
-}
-
-.piss-button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
 .formula-feedback {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 34px;
-  margin-top: 6px;
+  gap: calc(18 * var(--px));
+  height: calc(41 * var(--px));
+  white-space: nowrap;
+}
+
+.formula-feedback .katex {
+  font-size: calc(34 * var(--px));
 }
 
 .formula-preview-label {
   color: var(--pee);
-  font-size: 12px;
+  font-size: calc(16 * var(--px));
 }
 
 .formula-error {
   color: var(--coral);
-  font-size: 14px;
+  font-size: calc(19 * var(--px));
+}
+
+.launch-controls {
+  display: flex;
+  gap: calc(19 * var(--px));
+}
+
+/* Figma: Button / Primary (2:57473), Button / Secondary (2:57475) */
+.button {
+  width: calc(156 * var(--px));
+  height: calc(82 * var(--px));
+  padding: 0;
+  border: calc(3 * var(--px)) solid var(--navy);
+  border-radius: calc(19 * var(--px));
+  box-shadow: 0 calc(6 * var(--px)) 0 var(--navy);
+  color: var(--navy);
+  font: 600 calc(30 * var(--px)) var(--font-title);
+}
+
+.button:disabled {
+  opacity: 0.45;
+}
+
+.button-primary {
+  background: var(--pee);
+}
+
+.button-secondary {
+  background: var(--cream);
+}
+
+.piss-button {
+  width: calc(249 * var(--px));
 }

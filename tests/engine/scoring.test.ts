@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countStars, formulaLength } from '../../src/engine/scoring.ts'
+import { countStars, energyLeft, formulaLength } from '../../src/engine/scoring.ts'
 import type { Simulation } from '../../src/engine/types.ts'
 import { makeLevel } from '../helpers.ts'
 
@@ -14,6 +14,13 @@ const shot = (overrides: Partial<Simulation> = {}): Simulation => ({
 })
 
 it('formulaLength ignores spaces', () => expect(formulaLength(' 2x  + 1 ')).toBe(4))
+
+describe('energyLeft', () => {
+  const level = makeLevel({ energy: 20 })
+
+  it('is the unused share of the budget', () => expect(energyLeft(level, shot({ energyUsed: 5 }))).toBe(0.75))
+  it('never goes below 0', () => expect(energyLeft(level, shot({ energyUsed: 20.01 }))).toBe(0))
+})
 
 describe('countStars (2 stars up to energy 11, short formula up to 3 characters)', () => {
   const plain = makeLevel()

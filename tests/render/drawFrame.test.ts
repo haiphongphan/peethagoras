@@ -58,6 +58,16 @@ describe('GRID toggle', () => {
   })
 })
 
+describe('wide view', () => {
+  it.each(['1-1', '2-1', '3-1', '4-1'])('%s fills the space beside the map with background and ground', (id) => {
+    const { ctx, calls } = recordingContext()
+    drawFrame(ctx, fakeSprites, { level: getLevel(id), gridOn: true, shot: null }, { left: -450, right: 1730, bottom: 900 })
+    const full = calls.filter(({ name, args }) => name === 'roundRect' && args[0] === -450 && args[2] === 2180)
+    expect(full).toHaveLength(2)
+    expect(calls).not.toContainEqual({ name: 'set fillStyle', args: [undefined] })
+  })
+})
+
 describe('shot', () => {
   const level = getLevel('2-4')
   const playback = createPlayback(level, shoot(level, level.solution))

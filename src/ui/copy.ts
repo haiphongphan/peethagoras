@@ -1,4 +1,4 @@
-import type { LoseReason, Simulation } from '../engine/types.ts'
+import type { Difficulty, LoseReason, Simulation } from '../engine/types.ts'
 
 /** Player-facing English copy. Source: docs/ART_DIRECTION.md > Copy glossary. */
 export const COPY = {
@@ -6,13 +6,30 @@ export const COPY = {
   gridOff: 'GRID OFF',
   gridTooltip: 'Real ones eyeball it.',
   energy: 'BLADDER PRESSURE',
-  inputLabel: '01 / WRITE YOUR PEE FUNCTION',
+  world: 'WORLD',
+  boss: 'BOSS',
+  // The wide gaps are part of the Figma layout.
+  inputLabel: '01   /   WRITE YOUR PEE FUNCTION',
   preview: 'PREVIEW',
+  clear: 'Clear',
   fire: 'PISS!',
   winTitle: 'BULLSEYE PISS!',
   winSub: 'Not a single drop on the floor.',
   loseTitle: 'Missed. Gross!',
 } as const
+
+/** Source: docs/ART_DIRECTION.md > World themes. */
+export const WORLD_NAMES: Record<number, string> = {
+  1: 'Dorm Restroom',
+  2: 'Street Beer Bar',
+  3: 'City Park',
+  4: 'Stadium',
+}
+
+/** Rank and tier as on the Figma maps: "#7 EASY", "#10 MEDIUM BOSS". */
+export function tierText({ rank, tier, boss }: Difficulty): string {
+  return `#${rank} ${tier.toUpperCase()}${boss ? ` ${COPY.boss}` : ''}`
+}
 
 const SPRITE_NAMES: Record<string, string> = {
   crates: 'a crate',
