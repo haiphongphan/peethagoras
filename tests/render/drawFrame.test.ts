@@ -13,7 +13,7 @@ import type { Call } from './fakeCanvas.ts'
 
 function frame(scene: Partial<Scene> & Pick<Scene, 'level'>): Call[] {
   const { ctx, calls } = recordingContext()
-  drawFrame(ctx, fakeSprites, { gridOn: true, shot: null, ...scene })
+  drawFrame(ctx, fakeSprites, { gridOn: true, shot: null, lastMiss: null, ...scene })
   return calls
 }
 
@@ -61,7 +61,7 @@ describe('GRID toggle', () => {
 describe('wide view', () => {
   it.each(['1-1', '2-1', '3-1', '4-1'])('%s fills the space beside the map with background and ground', (id) => {
     const { ctx, calls } = recordingContext()
-    drawFrame(ctx, fakeSprites, { level: getLevel(id), gridOn: true, shot: null }, { left: -450, right: 1730, bottom: 900 })
+    drawFrame(ctx, fakeSprites, { level: getLevel(id), gridOn: true, shot: null, lastMiss: null }, { left: -450, right: 1730, bottom: 900 })
     const full = calls.filter(({ name, args }) => name === 'roundRect' && args[0] === -450 && args[2] === 2180)
     expect(full).toHaveLength(2)
     expect(calls).not.toContainEqual({ name: 'set fillStyle', args: [undefined] })
@@ -87,6 +87,22 @@ describe('shot', () => {
         .at(-1)
     expect(targetAt(shot.duration + 5)).toEqual(targetAt(shot.duration))
     expect(targetAt(0)).not.toEqual(targetAt(1))
+  })
+})
+
+describe('last miss', () => {
+  const level = getLevel('2-2')
+  const lastMiss = shoot(level, '0').path
+  const dashes = (calls: Call[]) => calls.filter(({ name }) => name === 'setLineDash')
+
+  it('is a dashed line while aiming', () => {
+    const extra = dashes(frame({ level, lastMiss })).length - dashes(frame({ level })).length
+    expect(extra).toBe(1)
+  })
+
+  it('makes room for a running shot', () => {
+    const shot = { playback: createPlayback(level, shoot(level, '0')), elapsed: 0.1 }
+    expect(frame({ level, shot, lastMiss })).toEqual(frame({ level, shot }))
   })
 })
 

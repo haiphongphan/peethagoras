@@ -1,16 +1,19 @@
 import type { ReactNode, RefObject } from 'react'
 import backdropUrl from '../assets/modal/dimmed-notebook.svg'
+import wetPantsUrl from '../assets/modal/mascot-wet-pants.svg'
 import zippingUpUrl from '../assets/modal/mascot-zipping-up.svg'
+import vignetteLostUrl from '../assets/modal/vignette-lost.svg'
 import vignetteWonUrl from '../assets/modal/vignette-won.svg'
 import type { Level } from '../engine/types.ts'
 import { COPY } from './copy.ts'
 
 const ART = {
   won: { mascot: zippingUpUrl, decorations: vignetteWonUrl, note: COPY.winHeader },
+  lost: { mascot: wetPantsUrl, decorations: vignetteLostUrl, note: COPY.loseHeader },
 }
 
 interface ResultModalProps {
-  result: 'won'
+  result: 'won' | 'lost'
   level: Level
   badge: string
   dialogRef: RefObject<HTMLDialogElement>

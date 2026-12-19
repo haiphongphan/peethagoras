@@ -15,14 +15,14 @@ function createSceneReader(): (now: number) => Scene {
   let replay: { shot: Shot; playback: Playback; start: number } | null = null
 
   return (now) => {
-    const { level, shot, shotDone, finishShot } = useGame.getState()
+    const { level, shot, shotDone, lastMiss, finishShot } = useGame.getState()
     const { gridOn } = useSettings.getState()
-    if (!shot) return { level, gridOn, shot: null }
+    if (!shot) return { level, gridOn, shot: null, lastMiss: lastMiss?.path ?? null }
     if (replay?.shot !== shot) replay = { shot, playback: createPlayback(level, shot.simulation), start: now }
     const { playback, start } = replay
     const elapsed = (now - start) / 1000
     if (!shotDone && elapsed >= playback.duration) finishShot()
-    return { level, gridOn, shot: { playback, elapsed } }
+    return { level, gridOn, shot: { playback, elapsed }, lastMiss: null }
   }
 }
 

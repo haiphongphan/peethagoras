@@ -22,7 +22,7 @@ Build a node link like this: `https://www.figma.com/design/9jROIdG2uN2M10oDOCwJR
 
 The pause button in `03 / Gameplay` is not in the game: its place shows the tier chip from the map headers (`#7 EASY`, coral for bosses). The yellow `#FFD93D` on Page 1 is `--pee` (`#FFD52E`) in the game.
 
-The game header also has a `‹ Map` button on the left that is not in the frame. The win modal also has a `‹ Map` button, and an `EYEBALLED IT` badge next to the `LEVEL … / SUCCESS` label after a win with the grid off. Such a level gets a yellow eye badge on its node in the world map.
+The game header also has a `‹ Map` button on the left that is not in the frame. Both result modals also have a `‹ Map` button, and the win modal has an `EYEBALLED IT` badge next to the `LEVEL … / SUCCESS` label after a win with the grid off. Such a level gets a yellow eye badge on its node in the world map. The lose modal's badge and reason heading change with the lose reason (the frame only shows the crates), and Hint swaps the comment line for the level's hint.
 
 Layers named `OLD … (hidden)` are the old water-gun mascots. Ignore them.
 

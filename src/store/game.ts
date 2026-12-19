@@ -21,6 +21,8 @@ interface GameStore {
   /** The result is known as soon as the player fires; `shotDone` turns true when its animation ends. */
   shot: Shot | null
   shotDone: boolean
+  /** Stays on the playfield while aiming, so that the player can correct it. Gone with the next shot. */
+  lastMiss: Simulation | null
   selectLevel: (id: string) => void
   setExpr: (expr: string) => void
   /** Back to aiming with the same formula. */
@@ -35,7 +37,8 @@ export const useGame = create<GameStore>()((set, get) => ({
   level: LEVELS[0]!,
   expr: '',
   ...NO_SHOT,
-  selectLevel: (id) => set({ level: getLevel(id), expr: '', ...NO_SHOT }),
+  lastMiss: null,
+  selectLevel: (id) => set({ level: getLevel(id), expr: '', ...NO_SHOT, lastMiss: null }),
   setExpr: (expr) => set({ expr, ...NO_SHOT }),
   retry: () => set(NO_SHOT),
   fire: () => {
@@ -45,13 +48,17 @@ export const useGame = create<GameStore>()((set, get) => ({
     if (!evaluate) return
     const simulation = simulate(level, evaluate)
     const eyeballed = simulation.result === 'win' && !useSettings.getState().gridOn
-    set({ shot: { simulation, stars: countStars(level, simulation, expr), eyeballed }, shotDone: false })
+    set({
+      shot: { simulation, stars: countStars(level, simulation, expr), eyeballed },
+      shotDone: false,
+      lastMiss: null,
+    })
   },
   finishShot: () => {
     const { level, shot } = get()
     const { recordStars, recordEyeballed } = useProgress.getState()
     if (shot) recordStars(level.id, shot.stars)
     if (shot?.eyeballed) recordEyeballed(level.id)
-    set({ shotDone: true })
+    set({ shotDone: true, lastMiss: shot?.simulation.result === 'lose' ? shot.simulation : null })
   },
 }))

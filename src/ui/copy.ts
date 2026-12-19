@@ -38,6 +38,10 @@ export const COPY = {
   fire: 'PISS!',
   winTitle: 'BULLSEYE PISS!',
   winSub: 'Not a single drop on the floor.',
+  loseSub: 'Somebody has to mop that up. Not you, though.',
+  loseHeader: 'FLOOR IS WET',
+  tryAgain: 'TRY AGAIN',
+  hint: 'Hint',
   winHeader: 'BLADDER EMPTIED',
   winBadge: '✦  BOWL HIT',
   success: 'SUCCESS',
@@ -117,7 +121,27 @@ const REASONS: Record<Exclude<LoseReason, `hit ${string}`>, string> = {
   fan: 'The fan said no',
 }
 
+const LOSE_BADGES: Record<Exclude<LoseReason, `hit ${string}`>, string> = {
+  start: 'BAD AIM',
+  undefined: 'BROKEN STREAM',
+  discontinuity: 'BROKEN STREAM',
+  energy: 'DRY BLADDER',
+  ground: 'WET FLOOR',
+  out: 'LOST STREAM',
+  fan: 'WET FAN',
+}
+
 const HIT = 'hit '
+
+/** Badge on the lose modal. Figma only has the crates: "!  WET CRATES". */
+export function loseBadge(reason: LoseReason): string {
+  return `!  ${isHit(reason) ? `WET ${reason.slice(HIT.length).toUpperCase()}` : LOSE_BADGES[reason]}`
+}
+
+/** Heading of the reason. A stream that hit nothing is no collision. */
+export function loseHeading(reason: LoseReason): string {
+  return isHit(reason) || reason === 'fan' || reason === 'ground' ? 'PEE COLLISION' : 'PEE FAILURE'
+}
 
 const isHit = (reason: LoseReason): reason is `hit ${string}` => reason.startsWith(HIT)
 

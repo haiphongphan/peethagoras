@@ -19,7 +19,7 @@ The tone is Piss Legends: toilet humor, cheeky copy, cartoon gross-out. The limi
 | `--stink` | `#8DB33A` | stink lines |
 | `--censor-a/b` | `#F48FB1` / `#9E9E9E` | censor mosaic |
 
-**Stream:** three strokes on the same path, round caps and joins: edge 15 px, pee 9 px, shine 2.5 px offset 2 px up. Add drips (teardrops) falling from the stream every ~3 world units, plus a splash at the stop point. On a miss, show a yellow splash on the obstacle.
+**Stream:** three strokes on the same path, round caps and joins: edge 15 px, pee 9 px, shine 2.5 px offset 2 px up. Add drips (teardrops) falling from the stream every ~3 world units, plus a splash at the stop point. On a miss, show a yellow splash on the obstacle. While aiming again, the missed path stays as a faded dashed edge-colored line until the next shot.
 
 ## Fonts
 - Titles / buttons: **Fredoka SemiBold**

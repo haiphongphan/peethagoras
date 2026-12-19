@@ -54,6 +54,29 @@ describe('game', () => {
     expect(game()).toMatchObject({ expr: '4x/15', shot: null, shotDone: false })
   })
 
+  it('remembers a miss until the next shot or level', () => {
+    const miss = () => {
+      game().setExpr('0')
+      game().fire()
+      expect(game().lastMiss).toBeNull()
+      game().finishShot()
+      game().retry()
+    }
+    miss()
+    expect(game().lastMiss).toMatchObject({ result: 'lose' })
+    game().setExpr('4x/15')
+    expect(game().lastMiss).not.toBeNull()
+    game().fire()
+    expect(game().lastMiss).toBeNull()
+    game().finishShot()
+    game().retry()
+    expect(game().lastMiss).toBeNull()
+
+    miss()
+    game().selectLevel('2-4')
+    expect(game().lastMiss).toBeNull()
+  })
+
   it('goes back to aiming when the formula or the level changes', () => {
     for (const change of [() => game().setExpr('x'), () => game().selectLevel('2-4')]) {
       game().setExpr('0')

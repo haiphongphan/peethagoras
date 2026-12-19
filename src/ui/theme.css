@@ -696,30 +696,6 @@ button:disabled {
   height: 100%;
 }
 
-.shot-result {
-  position: absolute;
-  top: calc(80 * var(--px));
-  left: 50%;
-  display: grid;
-  justify-items: center;
-  gap: calc(4 * var(--px));
-  padding: calc(14 * var(--px)) calc(28 * var(--px));
-  transform: translateX(-50%);
-  border: calc(3 * var(--px)) solid var(--navy);
-  border-radius: calc(14 * var(--px));
-  background: var(--cream);
-  font-size: calc(19 * var(--px));
-  white-space: nowrap;
-}
-
-.shot-result strong {
-  font: 600 calc(35 * var(--px)) var(--font-title);
-}
-
-.shot-result.lost strong {
-  color: var(--crate);
-}
-
 .gameplay-footer {
   display: grid;
   align-items: center;
@@ -833,7 +809,7 @@ button:disabled {
   width: calc(249 * var(--px));
 }
 
-/* Figma: 04 / Win modal (2:20) */
+/* Figma: 04 / Win modal (2:20), 05 / Lose modal (2:22) */
 .result-modal {
   width: 100vw;
   max-width: none;
@@ -856,6 +832,10 @@ button:disabled {
 
 .result-modal.won {
   --tone: #cff1df;
+}
+
+.result-modal.lost {
+  --tone: #ffe0d8;
 }
 
 .modal-stage {
@@ -966,6 +946,39 @@ button:disabled {
 
 .result-label.eyeballed {
   background: var(--pee);
+}
+
+/* Figma: Loss headline (2:58102) and Collision reason (2:58104) */
+.loss-headline {
+  margin: 0;
+  font: 600 calc(74 * var(--px)) / normal var(--font-title);
+}
+
+.collision-reason {
+  display: grid;
+  align-content: start;
+  gap: calc(8 * var(--px));
+  width: calc(591 * var(--px));
+  height: calc(112 * var(--px));
+  padding: calc(15 * var(--px)) calc(18 * var(--px));
+  border-radius: calc(16 * var(--px));
+  background: var(--tone);
+  font-size: calc(16 * var(--px));
+}
+
+.collision-reason strong {
+  font: 600 calc(32 * var(--px)) / normal var(--font-title);
+}
+
+.result-and-actions .lose-comment {
+  width: calc(591 * var(--px));
+  color: var(--slate);
+  font: 600 calc(26 * var(--px)) / normal var(--font-title);
+  white-space: normal;
+}
+
+.result-and-actions .lose-comment.hint {
+  color: var(--navy);
 }
 
 .win-headline {

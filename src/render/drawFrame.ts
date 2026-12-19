@@ -1,4 +1,4 @@
-import type { Level } from '../engine/types.ts'
+import type { Level, Point } from '../engine/types.ts'
 import { DESIGN_VIEW } from './camera.ts'
 import type { View } from './camera.ts'
 import type { Ctx } from './canvas.ts'
@@ -6,7 +6,7 @@ import { drawBackdrop, drawGround } from './drawBackground.ts'
 import { drawAxes, drawAxisLabels, drawGrid } from './drawGrid.ts'
 import { drawCollectibles, drawMascot, drawModifiers, drawTarget } from './drawLevel.ts'
 import { drawObstacle } from './drawObstacles.ts'
-import { drawStream } from './drawStream.ts'
+import { drawLastMiss, drawStream } from './drawStream.ts'
 import { drawDrips, drawSplash } from './particles.ts'
 import { visiblePath } from './playback.ts'
 import type { Playback } from './playback.ts'
@@ -19,13 +19,15 @@ export interface Scene {
   gridOn: boolean
   /** The running or finished shot, with the seconds since it was fired. */
   shot: { playback: Playback; elapsed: number } | null
+  /** Path of the last miss, shown while aiming the next shot. */
+  lastMiss: readonly Point[] | null
 }
 
 /** Draws one frame in design pixels. Layer order follows the Figma map frames. */
 export function drawFrame(
   ctx: Ctx,
   sprites: Sprites,
-  { level, gridOn, shot }: Scene,
+  { level, gridOn, shot, lastMiss }: Scene,
   view: View = DESIGN_VIEW,
 ): void {
   const theme = getTheme(level.world)
@@ -45,6 +47,8 @@ export function drawFrame(
   if (shot) {
     drawDrips(ctx, shot.playback, shot.elapsed)
     drawStream(ctx, visiblePath(shot.playback, t))
+  } else if (lastMiss) {
+    drawLastMiss(ctx, lastMiss)
   }
 
   drawTarget(ctx, sprites, level, t)
