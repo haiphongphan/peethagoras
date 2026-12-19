@@ -1,0 +1,16 @@
+<svg width="142" height="79" viewBox="0 0 142 79" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Target/Bucket">
+<g id="Bucket target">
+<path id="Vector" d="M72 77C105.137 77 132 73.4183 132 69C132 64.5817 105.137 61 72 61C38.8629 61 12 64.5817 12 69C12 73.4183 38.8629 77 72 77Z" fill="#DDCBB2"/>
+<path id="Vector_2" d="M20 15L33 64C57.6667 72 82.6667 72 108 64L121 15H20Z" fill="#2EC4B6" stroke-width="4" stroke-linejoin="round" stroke="#1D3557"/>
+<path id="Vector_3" d="M93 27L88 66L108 64L119 21L93 27Z" fill="#189494"/>
+<path id="Vector_4" d="M70 30C98.1665 30 121 23.732 121 16C121 8.26801 98.1665 2 70 2C41.8335 2 19 8.26801 19 16C19 23.732 41.8335 30 70 30Z" fill="#A8EADB" stroke-width="4" stroke="#1D3557"/>
+<path id="Vector_5" d="M70 24C90.9868 24 108 20.4183 108 16C108 11.5817 90.9868 8 70 8C49.0132 8 32 11.5817 32 16C32 20.4183 49.0132 24 70 24Z" fill="#287786"/>
+<path id="Vector_6" d="M31 30C43.6667 58.6667 68.3333 60.3333 105 35" stroke-width="3.5" stroke="#1D3557"/>
+<g id="Vector_7">
+<path d="M56 10L50 3ZM82 11L88 4Z" fill="black"/>
+<path d="M56 10L50 3M82 11L88 4" stroke-width="4" stroke-linecap="round" stroke="#FFD93D"/>
+</g>
+</g>
+</g>
+</svg>

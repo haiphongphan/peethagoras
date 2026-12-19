@@ -58,7 +58,7 @@ export interface Difficulty {
   rank: number
   tier: Tier
   boss: boolean
-  /** Length of the dashed typing preview, in world units. */
+  /** Not used by the game: there is no typing preview. Kept because scripts/build_levels.py writes it. */
   previewUnits: number
   energyFactor: number
 }

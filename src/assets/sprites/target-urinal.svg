@@ -1,0 +1,36 @@
+<svg width="160" height="200" viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Target/Urinal">
+<g id="Generated illustration">
+<g id="porcelain-body">
+<path id="Vector" d="M66 27C67 21 76 19 87 19L117 22C125 23 130 29 130 38L129 112C128 136 117 156 103 164C94 169 77 167 67 159C53 148 38 129 33 111C28 96 34 83 48 78L61 74L62 37C62 33 63 30 66 27Z" fill="white" stroke-width="3.5" stroke-linejoin="round" stroke="#1D3557"/>
+<path id="Vector_2" d="M117 26C123 28 126 32 126 40L125 111C124 135 114 152 101 161C94 165 81 163 73 159C91 153 106 133 110 110L115 52L117 26Z" fill="#DFEAF0"/>
+<path id="Vector_3" d="M77 40C87 37 100 38 110 42C114 44 116 49 115 55L112 101C110 121 100 136 86 138C73 138 59 125 51 110C44 98 47 87 59 82L69 78L71 49C71 45 73 42 77 40Z" fill="#EFF5F8" stroke-width="3" stroke-linejoin="round" stroke="#1D3557"/>
+<path id="Vector_4" d="M77 43C82 41 87 41 92 41C83 49 83 64 81 80C80 90 66 94 65 104C63 117 76 131 88 134C76 136 62 123 54 109C48 99 50 90 60 85L72 80L74 49C74 46 75 44 77 43Z" fill="#C5D8E2"/>
+<path id="Vector_5" d="M104 51L102 80" stroke-width="4" stroke-linecap="round" stroke="white"/>
+</g>
+<g id="yellow-puddle">
+<path id="Vector_6" d="M62 116C66 111 73 114 78 112C84 109 88 114 94 113C99 112 103 116 102 120C99 128 92 134 85 134C75 133 67 126 62 116Z" fill="#FFD52E" stroke-width="2.5" stroke-linejoin="round" stroke="#1D3557"/>
+<path id="Vector_7" d="M74 119C79 117 83 119 87 118" stroke-width="2.5" stroke-linecap="round" stroke="#FFF2A6"/>
+</g>
+<g id="front-rim">
+<path id="Vector_8" d="M36 88C39 85 43 83 48 82C43 94 48 108 58 121C69 136 80 143 91 141C105 138 114 122 118 107C117 129 107 148 93 153C77 158 61 145 49 130C38 116 32 102 36 88Z" fill="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D3557"/>
+<path id="Vector_9" d="M44 105C49 123 71 149 86 148" stroke-width="4" stroke-linecap="round" stroke="#DFEAF0"/>
+</g>
+<g id="flush-inlet">
+<path id="Vector_10" d="M83 48L98 49V56L83 55V48Z" fill="#C5D8E2" stroke-width="2.5" stroke-linejoin="round" stroke="#1D3557"/>
+<path id="Vector_11" d="M88 52H93" stroke-width="2" stroke-linecap="round" stroke="#1D3557"/>
+</g>
+<g id="yellow-drips">
+<path id="Vector_12" d="M73 172C72 177 68 181 68 184C68 191 78 191 78 184C78 181 75 177 73 172Z" fill="#FFD52E" stroke-width="2.5" stroke-linejoin="round" stroke="#1D3557"/>
+<path id="Vector_13" d="M97 176C96 180 93 182 93 185C93 190 101 190 101 185C101 182 98 179 97 176Z" fill="#FFD52E" stroke-width="2.5" stroke-linejoin="round" stroke="#1D3557"/>
+</g>
+<g id="buzzing-fly">
+<path id="Vector_14" d="M17 64C13 64 12 60 14 57M38 43L41 40" stroke-width="1.5" stroke-linecap="round" stroke="#1D3557"/>
+<path id="Vector_15" d="M27 53C19 52 18 45 22 44C27 43 30 49 29 53H27Z" fill="#DFEAF0" stroke-width="1.7" stroke="#1D3557"/>
+<path id="Vector_16" d="M29 52C27 45 32 40 35 43C38 46 34 51 29 52Z" fill="#EFF5F8" stroke-width="1.7" stroke="#1D3557"/>
+<path id="Vector_17" d="M26 56L23 59M31 56L33 60M32 52L36 51" stroke-width="1.5" stroke-linecap="round" stroke="#1D3557"/>
+<path id="Vector_18" d="M29.2678 56.7189C31.5203 55.6686 32.7786 53.5998 32.0784 52.0982C31.3782 50.5966 28.9846 50.2308 26.7321 51.2811C24.4797 52.3314 23.2214 54.4002 23.9216 55.9018C24.6218 57.4034 27.0154 57.7693 29.2678 56.7189Z" fill="#1D3557" stroke="#1D3557"/>
+</g>
+</g>
+</g>
+</svg>
