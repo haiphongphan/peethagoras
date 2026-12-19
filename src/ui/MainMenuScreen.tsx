@@ -11,7 +11,7 @@ import { showScreen } from './screen.ts'
 
 /**
  * Figma: 01 / Main menu (2:2).
- * Play opens the current level until the world map exists. The disabled buttons have no screen yet.
+ * The disabled buttons have no screen yet.
  */
 export default function MainMenuScreen() {
   return (
@@ -36,7 +36,7 @@ export default function MainMenuScreen() {
           <img className="sine-wave" src={sineWaveUrl} alt="" />
           <p className="tagline">{COPY.tagline}</p>
           <nav className="menu-actions">
-            <Button variant="primary" className="play-button" onClick={() => showScreen('play')}>
+            <Button variant="primary" className="play-button" onClick={() => showScreen('map')}>
               <svg viewBox="0 0 24 26" fill="var(--navy)" stroke="var(--navy)" aria-hidden="true">
                 <path d="M3 3L21 13L3 23Z" strokeWidth="4" strokeLinejoin="round" />
               </svg>
@@ -58,7 +58,7 @@ export default function MainMenuScreen() {
       </div>
       <footer className="screen-bar">
         <span className="menu-motto">{COPY.menuFooter}</span>
-        <span>{contentText(LEVELS)}</span>
+        <span>{contentText(LEVELS, 'PUZZLES')}</span>
         <span className="mint">{COPY.footer}</span>
       </footer>
     </main>

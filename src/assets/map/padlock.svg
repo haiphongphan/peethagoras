@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="25" height="26" viewBox="0 0 25 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Padlock icon">
+<path id="Vector" d="M7 11H18C19.6569 11 21 12.3431 21 14V21C21 22.6569 19.6569 24 18 24H7C5.34315 24 4 22.6569 4 21V14C4 12.3431 5.34315 11 7 11Z" stroke-width="2.5" stroke="#1D3557"/>
+<path id="Vector_2" d="M8 11V7C8 5.80653 8.47411 4.66193 9.31802 3.81802C10.1619 2.97411 11.3065 2.5 12.5 2.5C13.6935 2.5 14.8381 2.97411 15.682 3.81802C16.5259 4.66193 17 5.80653 17 7V11M12.5 16V20" stroke-width="2.5" stroke-linecap="round" stroke="#1D3557"/>
+</g>
+</svg>

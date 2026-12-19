@@ -1,4 +1,5 @@
 import type { Difficulty, Level, LoseReason, Simulation } from '../engine/types.ts'
+import type { WorldStatus } from '../store/progress.ts'
 
 /** Player-facing English copy. Source: docs/ART_DIRECTION.md > Copy glossary. */
 export const COPY = {
@@ -15,6 +16,15 @@ export const COPY = {
   mascotCallout: 'THE GOLDEN THRONE',
   menuFooter: '✦   AIM WITH ALGEBRA, NOT WITH HOPE',
   footer: "DON'T PISS ON THE CRATES.",
+  backToMenu: '‹  Menu',
+  backToMap: '‹  Map',
+  mapLabel: 'CAMPAIGN  /  FIELD GUIDE',
+  mapTitle: 'World Map',
+  stars: 'STARS',
+  routeLabel: '✦  THE PEE TRAIL',
+  mapMotto: 'Earn stars. Hold it in. Unlock the next toilet.',
+  nextUp: 'NEXT UP',
+  lockedLevel: 'Hold it. Clear the previous level first.',
   gridOn: 'GRID ON',
   gridOff: 'GRID OFF',
   gridTooltip: 'Real ones eyeball it.',
@@ -38,9 +48,22 @@ export const WORLD_NAMES: Record<number, string> = {
   4: 'Stadium',
 }
 
-/** Menu footer: "4 WORLDS   /   20 PUZZLES". */
-export function contentText(levels: readonly Level[]): string {
-  return `${new Set(levels.map(({ world }) => world)).size} WORLDS   /   ${levels.length} PUZZLES`
+export const WORLD_TAGLINES: Record<number, string> = {
+  1: 'THE URINAL TRIALS',
+  2: 'THE CRATE SOAKER',
+  3: 'THE BUSH WATERER',
+  4: 'THE FINAL FLUSH',
+}
+
+export const WORLD_STATUS: Record<WorldStatus, string> = {
+  cleared: 'CLEARED',
+  current: 'CURRENT WORLD',
+  locked: 'LOCKED',
+}
+
+/** Footers: "4 WORLDS   /   20 PUZZLES". */
+export function contentText(levels: readonly Level[], noun: 'PUZZLES' | 'LEVELS'): string {
+  return `${new Set(levels.map(({ world }) => world)).size} WORLDS   /   ${levels.length} ${noun}`
 }
 
 /** Rank and tier as on the Figma maps: "#7 EASY", "#10 MEDIUM BOSS". */

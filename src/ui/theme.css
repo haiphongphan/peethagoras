@@ -31,6 +31,7 @@
   --switch-off: #cbd5e1;
   /* From the Figma UI screens (Page 1) */
   --mint: #bfe8dd;
+  --slate: #596781;
   --panel-border: #c9ba9d;
   --page: #fff4da;
   --font-title: 'Fredoka', sans-serif;
@@ -253,6 +254,242 @@ button:disabled {
   height: calc(156 * var(--px));
 }
 
+/* Figma: 02 / World map (2:7) */
+.world-map {
+  --art-height: 836;
+  grid-template-rows: calc(150 * var(--px)) minmax(0, 1fr) calc(94 * var(--px));
+}
+
+.world-map .screen-bar {
+  padding: 0 calc(72 * var(--px));
+  font-size: calc(19 * var(--px));
+}
+
+.map-header {
+  display: flex;
+  align-items: center;
+  gap: calc(27 * var(--px));
+}
+
+.map-header .back-button,
+.level-identity .back-button {
+  width: calc(151 * var(--px));
+  height: calc(59 * var(--px));
+  white-space: pre;
+}
+
+.map-title {
+  display: grid;
+  gap: calc(2 * var(--px));
+}
+
+.map-title p {
+  margin: 0;
+  color: var(--mint);
+  font-size: calc(17 * var(--px));
+}
+
+.map-title h1 {
+  margin: 0;
+  font: 600 calc(55 * var(--px)) / normal var(--font-title);
+}
+
+.campaign-stars {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--px));
+  font-size: calc(22 * var(--px));
+}
+
+.campaign-stars img {
+  width: calc(48 * var(--px));
+}
+
+.map-motto {
+  font: 600 calc(24 * var(--px)) / normal var(--font-title);
+}
+
+.next-up {
+  color: var(--pee);
+  text-transform: uppercase;
+}
+
+.world-trail {
+  width: 100%;
+  height: 100%;
+}
+
+.world-island {
+  top: calc(var(--y) * var(--px));
+  left: calc(var(--x) * var(--px));
+}
+
+.island-art {
+  display: block;
+  width: calc(395 * var(--px));
+  height: calc(296 * var(--px));
+}
+
+.world-island.locked .island-art {
+  opacity: 0.68;
+}
+
+.world-island.greyed .island-art {
+  filter: grayscale(0.85);
+}
+
+.island-lock {
+  position: absolute;
+  top: calc(47 * var(--px));
+  left: calc(225 * var(--px));
+  padding: calc(6 * var(--px)) calc(10 * var(--px));
+  border: calc(2.5 * var(--px)) solid #8b938e;
+  border-radius: calc(12 * var(--px));
+  background: #f3efe1;
+}
+
+.island-lock img {
+  display: block;
+  width: calc(25 * var(--px));
+  height: calc(26 * var(--px));
+}
+
+.route-label {
+  top: calc(55 * var(--px));
+  left: calc(79 * var(--px));
+  padding: calc(8 * var(--px)) calc(15 * var(--px));
+  border: calc(2.5 * var(--px)) solid var(--navy);
+  border-radius: calc(11 * var(--px));
+  background: #fff0ad;
+  font-size: calc(18 * var(--px));
+  line-height: normal;
+  white-space: pre;
+}
+
+.world-cards {
+  top: calc(507 * var(--px));
+  left: calc(79 * var(--px));
+  display: flex;
+  gap: calc(34 * var(--px));
+}
+
+.world-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--px));
+  width: calc(415 * var(--px));
+  height: calc(253 * var(--px));
+  padding: calc(16 * var(--px)) calc(19 * var(--px));
+  border: calc(2.5 * var(--px)) solid var(--navy);
+  border-radius: calc(21 * var(--px));
+  background: var(--cream);
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.world-card.locked {
+  border-color: #918e83;
+}
+
+.world-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(376 * var(--px));
+  height: calc(35 * var(--px));
+  color: var(--slate);
+  font-size: calc(17 * var(--px));
+}
+
+.world-status {
+  display: flex;
+  align-items: center;
+  gap: calc(5 * var(--px));
+  padding: calc(4 * var(--px)) calc(9 * var(--px));
+  border-radius: calc(9 * var(--px));
+  background: #cff1df;
+  color: var(--navy);
+  font-size: calc(14 * var(--px));
+}
+
+.world-card.current .world-status {
+  background: #fff0ad;
+}
+
+.world-card.locked .world-status {
+  background: #e7e7de;
+}
+
+.world-status img {
+  width: calc(15 * var(--px));
+}
+
+.world-name {
+  display: grid;
+  gap: calc(2 * var(--px));
+}
+
+.world-name h2 {
+  margin: 0;
+  font: 600 calc(37 * var(--px)) / normal var(--font-title);
+}
+
+.world-card.locked h2 {
+  color: #505a63;
+}
+
+.world-name p {
+  margin: 0;
+  color: var(--slate);
+  font-size: calc(15 * var(--px));
+}
+
+.level-nodes {
+  display: flex;
+  gap: calc(9 * var(--px));
+}
+
+.level-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(6 * var(--px));
+  width: calc(67 * var(--px));
+  height: calc(77 * var(--px));
+  padding: 0;
+  border: calc(2.5 * var(--px)) solid #ddcfb7;
+  border-radius: calc(12 * var(--px));
+  background: #f7f0de;
+  font-size: calc(17 * var(--px));
+}
+
+.level-node.next {
+  background: var(--teal);
+}
+
+.level-node.next,
+.level-node:enabled:hover {
+  border-color: var(--navy);
+}
+
+.world-card.locked .level-node {
+  background: #ecebe5;
+}
+
+/* Not in Figma: levels that are still locked in an open world. */
+.world-card:not(.locked) .level-node:disabled {
+  opacity: 0.45;
+}
+
+.star-rating {
+  display: flex;
+}
+
+.star-rating img {
+  width: calc(17.28 * var(--px));
+}
+
 /* Figma: 03 / Gameplay (2:15) */
 .gameplay {
   /* Whole pixels, because a fractional offset would blur the canvas. */
@@ -296,6 +533,10 @@ button:disabled {
 .stage-number:focus-within {
   outline: 3px solid var(--cream);
   outline-offset: 2px;
+}
+
+.level-identity .back-button {
+  width: calc(128 * var(--px));
 }
 
 .level-title {

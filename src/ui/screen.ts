@@ -1,10 +1,11 @@
 import { useSyncExternalStore } from 'react'
 
-export type Screen = 'menu' | 'play'
+export type Screen = 'menu' | 'map' | 'play'
 
 /** The screen lives in the URL hash, so the browser's Back button and reload work. */
 export function screenFromHash(hash: string): Screen {
-  return hash === '#play' ? 'play' : 'menu'
+  const name = hash.slice(1)
+  return name === 'map' || name === 'play' ? name : 'menu'
 }
 
 export function showScreen(screen: Screen): void {

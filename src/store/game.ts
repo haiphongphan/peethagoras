@@ -5,6 +5,7 @@ import type { Stars } from '../engine/scoring.ts'
 import { simulate } from '../engine/simulate.ts'
 import type { Level, Simulation } from '../engine/types.ts'
 import { getLevel, LEVELS } from '../levels/index.ts'
+import { useProgress } from './progress.ts'
 
 export interface Shot {
   simulation: Simulation
@@ -39,5 +40,9 @@ export const useGame = create<GameStore>()((set, get) => ({
     const simulation = simulate(level, evaluate)
     set({ shot: { simulation, stars: countStars(level, simulation, expr) }, shotDone: false })
   },
-  finishShot: () => set({ shotDone: true }),
+  finishShot: () => {
+    const { level, shot } = get()
+    if (shot) useProgress.getState().recordStars(level.id, shot.stars)
+    set({ shotDone: true })
+  },
 }))

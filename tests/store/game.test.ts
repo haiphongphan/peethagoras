@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { LEVELS } from '../../src/levels/index.ts'
 import { useGame } from '../../src/store/game.ts'
+import { useProgress } from '../../src/store/progress.ts'
 import { useSettings } from '../../src/store/settings.ts'
 
 const game = () => useGame.getState()
@@ -30,6 +31,19 @@ describe('game', () => {
     game().finishShot()
     game().fire()
     expect(game().shot).not.toBe(first)
+  })
+
+  it('saves the stars when the stream has landed, and nothing for a miss', () => {
+    const saved = () => useProgress.getState().stars['1-5']
+    game().setExpr('0')
+    game().fire()
+    game().finishShot()
+    expect(saved()).toBeUndefined()
+    game().setExpr('4x/15')
+    game().fire()
+    expect(saved()).toBeUndefined()
+    game().finishShot()
+    expect(saved()).toBe(3)
   })
 
   it('goes back to aiming when the formula or the level changes', () => {
