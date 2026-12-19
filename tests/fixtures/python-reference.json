@@ -1,0 +1,443 @@
+[
+  {
+    "level": "1-1",
+    "expr": "0",
+    "energy": 15.2,
+    "result": "win",
+    "reason": null,
+    "length": 9.5,
+    "time": 1.5833333333333333,
+    "collected": []
+  },
+  {
+    "level": "1-2",
+    "expr": "x/4",
+    "energy": 18.7,
+    "result": "win",
+    "reason": null,
+    "length": 11.853928673650305,
+    "time": 1.9756547789417176,
+    "collected": []
+  },
+  {
+    "level": "1-3",
+    "expr": "-3x/8",
+    "energy": 12.3,
+    "result": "win",
+    "reason": null,
+    "length": 7.903203464418514,
+    "time": 1.3172005774030857,
+    "collected": []
+  },
+  {
+    "level": "1-4",
+    "expr": "0.4x",
+    "energy": 15.6,
+    "result": "win",
+    "reason": null,
+    "length": 10.231813133555711,
+    "time": 1.7053021889259519,
+    "collected": [
+      0
+    ]
+  },
+  {
+    "level": "1-5",
+    "expr": "4x/15",
+    "energy": 20.7,
+    "result": "win",
+    "reason": null,
+    "length": 15.006702206385066,
+    "time": 2.501117034397511,
+    "collected": []
+  },
+  {
+    "level": "2-1",
+    "expr": "0.035x^2",
+    "energy": 18.7,
+    "result": "win",
+    "reason": null,
+    "length": 12.642785809195061,
+    "time": 2.107130968199177,
+    "collected": []
+  },
+  {
+    "level": "2-2",
+    "expr": "-0.2x^2 + 1.7x",
+    "energy": 20.2,
+    "result": "win",
+    "reason": null,
+    "length": 13.898876450240799,
+    "time": 2.3164794083734663,
+    "collected": [
+      0
+    ]
+  },
+  {
+    "level": "2-3",
+    "expr": "-5/36*(x-6)^2 + 5",
+    "energy": 11.1,
+    "result": "win",
+    "reason": null,
+    "length": 7.740962343829638,
+    "time": 1.290160390638273,
+    "collected": []
+  },
+  {
+    "level": "2-4",
+    "expr": "-0.08x^2 + 0.8x",
+    "energy": 20.1,
+    "result": "win",
+    "reason": null,
+    "length": 14.368161946071458,
+    "time": 2.3946936576785762,
+    "collected": [
+      0
+    ]
+  },
+  {
+    "level": "2-5",
+    "expr": "-0.03x^2 + 0.41x",
+    "energy": 24.4,
+    "result": "win",
+    "reason": null,
+    "length": 19.457706325394682,
+    "time": 3.242951054232447,
+    "collected": []
+  },
+  {
+    "level": "3-1",
+    "expr": "3 - 0.5*abs(x-6)",
+    "energy": 17.4,
+    "result": "win",
+    "reason": null,
+    "length": 12.857390870623393,
+    "time": 2.1428984784372322,
+    "collected": []
+  },
+  {
+    "level": "3-2",
+    "expr": "2sin(x)",
+    "energy": 23.7,
+    "result": "win",
+    "reason": null,
+    "length": 17.88164581605545,
+    "time": 2.9802743026759084,
+    "collected": []
+  },
+  {
+    "level": "3-3",
+    "expr": "2.5sin(pi*x/6)",
+    "energy": 20.0,
+    "result": "win",
+    "reason": null,
+    "length": 15.36871538020748,
+    "time": 2.5614525633679133,
+    "collected": [
+      0
+    ]
+  },
+  {
+    "level": "3-4",
+    "expr": "0.4x + 1.5sin(pi*x/4)",
+    "energy": 26.2,
+    "result": "win",
+    "reason": null,
+    "length": 20.582586944604493,
+    "time": 3.4304311574340822,
+    "collected": []
+  },
+  {
+    "level": "3-5",
+    "expr": "1.5 - 1.5cos(pi*x/3)",
+    "energy": 19.2,
+    "result": "win",
+    "reason": null,
+    "length": 17.015130177674667,
+    "time": 2.8358550296124445,
+    "collected": []
+  },
+  {
+    "level": "4-1",
+    "expr": "0.05x^2",
+    "energy": 11.6,
+    "result": "win",
+    "reason": null,
+    "length": 9.5,
+    "time": 1.5833333333333333,
+    "collected": []
+  },
+  {
+    "level": "4-2",
+    "expr": "x < 2 ? x : (x < 8 ? 2 : 2 - 1.25(x-8)^2)",
+    "energy": 16.0,
+    "result": "win",
+    "reason": null,
+    "length": 13.373113421186826,
+    "time": 2.228852236864471,
+    "collected": []
+  },
+  {
+    "level": "4-3",
+    "expr": "x/4",
+    "energy": 18.8,
+    "result": "win",
+    "reason": null,
+    "length": 15.977034299267675,
+    "time": 2.6628390498779457,
+    "collected": []
+  },
+  {
+    "level": "4-4",
+    "expr": "1.6sin(2x)",
+    "energy": 37.2,
+    "result": "win",
+    "reason": null,
+    "length": 32.42826799148244,
+    "time": 5.404711331913741,
+    "collected": []
+  },
+  {
+    "level": "4-5",
+    "expr": "0.02x^2 + 0.063x",
+    "energy": 19.7,
+    "result": "win",
+    "reason": null,
+    "length": 17.534694358612327,
+    "time": 2.9224490597687214,
+    "collected": [
+      0,
+      1
+    ]
+  },
+  {
+    "level": "1-2",
+    "expr": "0",
+    "energy": 18.7,
+    "result": "lose",
+    "reason": "energy",
+    "length": 18.705000000000002,
+    "time": 3.1175,
+    "collected": []
+  },
+  {
+    "level": "1-3",
+    "expr": "0",
+    "energy": 12.3,
+    "result": "lose",
+    "reason": "energy",
+    "length": 12.305,
+    "time": 2.0508333333333333,
+    "collected": []
+  },
+  {
+    "level": "1-4",
+    "expr": "0",
+    "energy": 15.6,
+    "result": "lose",
+    "reason": "energy",
+    "length": 15.605,
+    "time": 2.6008333333333336,
+    "collected": []
+  },
+  {
+    "level": "1-5",
+    "expr": "0",
+    "energy": 20.7,
+    "result": "lose",
+    "reason": "hit stall",
+    "length": 5.8,
+    "time": 0.9666666666666667,
+    "collected": []
+  },
+  {
+    "level": "2-1",
+    "expr": "0",
+    "energy": 18.7,
+    "result": "lose",
+    "reason": "energy",
+    "length": 18.705000000000002,
+    "time": 3.1175,
+    "collected": []
+  },
+  {
+    "level": "2-2",
+    "expr": "0",
+    "energy": 20.2,
+    "result": "lose",
+    "reason": "hit crates",
+    "length": 4.0,
+    "time": 0.6666666666666666,
+    "collected": []
+  },
+  {
+    "level": "2-3",
+    "expr": "0",
+    "energy": 11.1,
+    "result": "lose",
+    "reason": "energy",
+    "length": 11.105,
+    "time": 1.8508333333333333,
+    "collected": []
+  },
+  {
+    "level": "2-4",
+    "expr": "0",
+    "energy": 20.1,
+    "result": "lose",
+    "reason": "out",
+    "length": 20.005,
+    "time": 3.3341666666666665,
+    "collected": []
+  },
+  {
+    "level": "2-5",
+    "expr": "0",
+    "energy": 24.4,
+    "result": "lose",
+    "reason": "hit counter",
+    "length": 9.0,
+    "time": 1.5,
+    "collected": []
+  },
+  {
+    "level": "3-1",
+    "expr": "0",
+    "energy": 17.4,
+    "result": "lose",
+    "reason": "hit bush",
+    "length": 5.0,
+    "time": 0.8333333333333334,
+    "collected": []
+  },
+  {
+    "level": "3-2",
+    "expr": "0",
+    "energy": 23.7,
+    "result": "lose",
+    "reason": "hit pole",
+    "length": 1.37,
+    "time": 0.22833333333333336,
+    "collected": []
+  },
+  {
+    "level": "3-3",
+    "expr": "0",
+    "energy": 20.0,
+    "result": "lose",
+    "reason": "hit pole",
+    "length": 2.8000000000000003,
+    "time": 0.46666666666666673,
+    "collected": []
+  },
+  {
+    "level": "3-4",
+    "expr": "0",
+    "energy": 26.2,
+    "result": "lose",
+    "reason": "out",
+    "length": 20.005,
+    "time": 3.3341666666666665,
+    "collected": []
+  },
+  {
+    "level": "3-5",
+    "expr": "0",
+    "energy": 19.2,
+    "result": "lose",
+    "reason": "hit gate",
+    "length": 2.85,
+    "time": 0.47500000000000003,
+    "collected": []
+  },
+  {
+    "level": "4-1",
+    "expr": "0",
+    "energy": 11.6,
+    "result": "lose",
+    "reason": "ground",
+    "length": 8.46762405296721,
+    "time": 1.411270675494535,
+    "collected": []
+  },
+  {
+    "level": "4-2",
+    "expr": "0",
+    "energy": 16.0,
+    "result": "lose",
+    "reason": "hit wall",
+    "length": 2.0,
+    "time": 0.3333333333333333,
+    "collected": []
+  },
+  {
+    "level": "4-3",
+    "expr": "0",
+    "energy": 18.8,
+    "result": "lose",
+    "reason": "energy",
+    "length": 18.805,
+    "time": 3.1341666666666668,
+    "collected": []
+  },
+  {
+    "level": "4-4",
+    "expr": "0",
+    "energy": 37.2,
+    "result": "lose",
+    "reason": "fan",
+    "length": 7.8,
+    "time": 1.3,
+    "collected": []
+  },
+  {
+    "level": "4-5",
+    "expr": "0",
+    "energy": 19.7,
+    "result": "lose",
+    "reason": "hit barrier",
+    "length": 8.134509257026025,
+    "time": 1.3557515428376707,
+    "collected": []
+  },
+  {
+    "level": "4-3",
+    "expr": "x",
+    "energy": 18.8,
+    "result": "lose",
+    "reason": "hit glass",
+    "length": 4.242640687119297,
+    "time": 0.7071067811865496,
+    "collected": []
+  },
+  {
+    "level": "2-5",
+    "expr": "-0.1x^2 + 1.74x",
+    "energy": 24.4,
+    "result": "lose",
+    "reason": "energy",
+    "length": 24.40823543226984,
+    "time": 4.06803923871164,
+    "collected": []
+  },
+  {
+    "level": "1-1",
+    "expr": "0",
+    "energy": 9.498,
+    "result": "win",
+    "reason": null,
+    "length": 9.5,
+    "time": 1.5833333333333333,
+    "collected": []
+  },
+  {
+    "level": "1-1",
+    "expr": "0",
+    "energy": 9.493,
+    "result": "lose",
+    "reason": "energy",
+    "length": 9.495000000000001,
+    "time": 1.5825000000000002,
+    "collected": []
+  }
+]

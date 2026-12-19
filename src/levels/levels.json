@@ -1,0 +1,949 @@
+{
+  "version": 1,
+  "world": {
+    "xMin": 0,
+    "xMax": 20.0,
+    "yMin": -3.0,
+    "yMax": 10.0,
+    "streamSpeed": 6.0
+  },
+  "levels": [
+    {
+      "id": "1-1",
+      "world": 1,
+      "name": "First Shot",
+      "nameVi": "Phát súng đầu tiên",
+      "skill": "constant",
+      "target": {
+        "type": "urinal",
+        "x": 10,
+        "y": 0,
+        "w": 1.0,
+        "h": 1.2
+      },
+      "obstacles": [],
+      "collectibles": [],
+      "solution": "0",
+      "hint": "Hàm hằng: y luôn bằng một số.",
+      "difficulty": {
+        "rank": 1,
+        "tier": "Tutorial",
+        "previewUnits": 4.0,
+        "energyFactor": 1.6,
+        "boss": false
+      },
+      "energy": 15.2,
+      "stars": {
+        "energy2": 11.0,
+        "formulaMaxLen": 3
+      },
+      "modifiers": {}
+    },
+    {
+      "id": "1-2",
+      "world": 1,
+      "name": "High Urinal",
+      "nameVi": "Bồn treo cao",
+      "skill": "linear-positive",
+      "target": {
+        "type": "urinal",
+        "x": 12,
+        "y": 3,
+        "w": 1.0,
+        "h": 1.2
+      },
+      "obstacles": [],
+      "collectibles": [],
+      "solution": "x/4",
+      "hint": "Đi 12 ngang thì phải lên 3.",
+      "difficulty": {
+        "rank": 2,
+        "tier": "Tutorial",
+        "previewUnits": 4.0,
+        "energyFactor": 1.575,
+        "boss": false
+      },
+      "energy": 18.7,
+      "stars": {
+        "energy2": 13.6,
+        "formulaMaxLen": 5
+      },
+      "modifiers": {}
+    },
+    {
+      "id": "1-3",
+      "world": 1,
+      "name": "Floor Toilet",
+      "nameVi": "Bồn cầu dưới đất",
+      "skill": "linear-negative",
+      "target": {
+        "type": "toilet",
+        "x": 8,
+        "y": -2.5,
+        "w": 1.2,
+        "h": 1.0
+      },
+      "obstacles": [
+        {
+          "type": "rect",
+          "x1": 2,
+          "y1": 1,
+          "x2": 6,
+          "y2": 1.3,
+          "sprite": "pipe"
+        }
+      ],
+      "collectibles": [],
+      "solution": "-3x/8",
+      "hint": "Hệ số góc âm thì đường đi xuống.",
+      "difficulty": {
+        "rank": 3,
+        "tier": "Tutorial",
+        "previewUnits": 4.0,
+        "energyFactor": 1.549,
+        "boss": false
+      },
+      "energy": 12.3,
+      "stars": {
+        "energy2": 9.1,
+        "formulaMaxLen": 7
+      },
+      "modifiers": {}
+    },
+    {
+      "id": "1-4",
+      "world": 1,
+      "name": "Aligned Paper",
+      "nameVi": "Giấy vệ sinh thẳng hàng",
+      "skill": "collinear",
+      "target": {
+        "type": "urinal",
+        "x": 10,
+        "y": 4,
+        "w": 1.0,
+        "h": 1.2
+      },
+      "obstacles": [
+        {
+          "type": "rect",
+          "x1": 4,
+          "y1": 4.5,
+          "x2": 7,
+          "y2": 4.8,
+          "sprite": "shelf"
+        }
+      ],
+      "collectibles": [
+        {
+          "x": 5,
+          "y": 2
+        }
+      ],
+      "solution": "0.4x",
+      "hint": "Gốc, cuộn giấy và bồn nằm trên một đường thẳng.",
+      "difficulty": {
+        "rank": 4,
+        "tier": "Easy",
+        "previewUnits": 4.0,
+        "energyFactor": 1.524,
+        "boss": false
+      },
+      "energy": 15.6,
+      "stars": {
+        "energy2": 11.7,
+        "formulaMaxLen": 6
+      },
+      "modifiers": {}
+    },
+    {
+      "id": "1-5",
+      "world": 1,
+      "name": "Stall Divider",
+      "nameVi": "Vách ngăn",
+      "skill": "linear-precision",
+      "target": {
+        "type": "urinal",
+        "x": 15,
+        "y": 4,
+        "w": 1.0,
+        "h": 1.2
+      },
+      "obstacles": [
+        {
+          "type": "rect",
+          "x1": 5.8,
+          "y1": -3,
+          "x2": 6.2,
+          "y2": 1,
+          "sprite": "stall"
+        },
+        {
+          "type": "rect",
+          "x1": 5.8,
+          "y1": 2,
+          "x2": 6.2,
+          "y2": 10,
+          "sprite": "stall"
+        }
+      ],
+      "collectibles": [],
+      "solution": "4x/15",
+      "hint": "Tại x = 6, tia phải nằm giữa y = 1 và y = 2.",
+      "difficulty": {
+        "rank": 5,
+        "tier": "Easy",
+        "previewUnits": 4.0,
+        "energyFactor": 1.379,
+        "boss": true
+      },
+      "energy": 20.7,
+      "stars": {
+        "energy2": 17.0,
+        "formulaMaxLen": 7
+      },
+      "modifiers": {}
+    },
+    {
+      "id": "2-1",
+      "world": 2,
+      "name": "Awning",
+      "nameVi": "Mái hiên",
+      "skill": "parabola-up",
+      "target": {
+        "type": "urinal",
+        "x": 12,
+        "y": 5,
+        "w": 1.0,
+        "h": 1.2
+      },
+      "obstacles": [
+        {
+          "type": "rect",
+          "x1": 3,
+          "y1": 3,
+          "x2": 9,
+          "y2": 3.4,
+          "sprite": "awning"
+        },
+        {
+          "type": "rect",
+          "x1": 11.4,
+          "y1": 4.0,
+          "x2": 13,
+          "y2": 4.3,
+          "sprite": "shelf"
+        }
+      ],
+      "collectibles": [],
+      "solution": "0.035x^2",
+      "hint": "Luồn dưới mái rồi mới vọt lên: a dương.",
+      "difficulty": {
+        "rank": 6,
+        "tier": "Easy",
+        "previewUnits": 3.0,
+        "energyFactor": 1.474,
+        "boss": false
+      },
+      "energy": 18.7,
+      "stars": {
+        "energy2": 14.3,
+        "formulaMaxLen": 10
+      },
+      "modifiers": {}
+    },
+    {
+      "id": "2-2",
+      "world": 2,
+      "name": "Beer Crate Jump",
+      "nameVi": "Vượt két bia",
+      "skill": "parabola-down",
+      "target": {
+        "type": "bucket",
+        "x": 10,
+        "y": -2.5,
+        "w": 1.2,
+        "h": 1.0
+      },
+      "obstacles": [
+        {
+          "type": "rect",
+          "x1": 4,
+          "y1": -3,
+          "x2": 6,
+          "y2": 2,
+          "sprite": "crates"
+        }
+      ],
+      "collectibles": [
+        {
+          "x": 5,
+          "y": 3.5
+        }
+      ],
+      "solution": "-0.2x^2 + 1.7x",
+      "hint": "a âm thì parabol úp xuống.",
+      "difficulty": {
+        "rank": 7,
+        "tier": "Easy",
+        "previewUnits": 3.0,
+        "energyFactor": 1.448,
+        "boss": false
+      },
+      "energy": 20.2,
+      "stars": {
+        "energy2": 15.6,
+        "formulaMaxLen": 14
+      },
+      "modifiers": {}
+    },
+    {
+      "id": "2-3",
+      "world": 2,
+      "name": "Ceiling Bell",
+      "nameVi": "Cái chuông trên trần",
+      "skill": "vertex-form",
+      "target": {
+        "type": "bell",
+        "x": 6,
+        "y": 5,
+        "w": 0.8,
+        "h": 0.8
+      },
+      "obstacles": [
+        {
+          "type": "circle",
+          "cx": 3,
+          "cy": 2.5,
+          "r": 0.5,
+          "sprite": "lamp"
+        }
+      ],
+      "collectibles": [],
+      "solution": "-5/36*(x-6)^2 + 5",
+      "hint": "Dạng đỉnh a(x-h)^2 + k.",
+      "difficulty": {
+        "rank": 8,
+        "tier": "Easy",
+        "previewUnits": 3.0,
+        "energyFactor": 1.423,
+        "boss": false
+      },
+      "energy": 11.1,
+      "stars": {
+        "energy2": 8.7,
+        "formulaMaxLen": 17
+      },
+      "modifiers": {}
+    },
+    {
+      "id": "2-4",
+      "world": 2,
+      "name": "Crowded Table",
+      "nameVi": "Bàn nhậu đông người",
+      "skill": "parabola-window",
+      "target": {
+        "type": "bucket",
+        "x": 13,
+        "y": -2.5,
+        "w": 1.2,
+        "h": 1.0
+      },
+      "obstacles": [
+        {
+          "type": "circle",
+          "cx": 3,
+          "cy": -1,
+          "r": 0.8,
+          "sprite": "uncle"
+        },
+        {
+          "type": "rect",
+          "x1": 7.5,
+          "y1": 3.5,
+          "x2": 8.5,
+          "y2": 10,
+          "sprite": "fan"
+        }
+      ],
+      "collectibles": [
+        {
+          "x": 5,
+          "y": 2
+        }
+      ],
+      "solution": "-0.08x^2 + 0.8x",
+      "hint": "Đỉnh parabol phải nằm giữa đầu ông chú và cái quạt.",
+      "difficulty": {
+        "rank": 9,
+        "tier": "Medium",
+        "previewUnits": 3.0,
+        "energyFactor": 1.398,
+        "boss": false
+      },
+      "energy": 20.1,
+      "stars": {
+        "energy2": 16.0,
+        "formulaMaxLen": 15
+      },
+      "modifiers": {}
+    },
+    {
+      "id": "2-5",
+      "world": 2,
+      "name": "Bar Owner",
+      "nameVi": "Boss: Ông chủ quán",
+      "skill": "energy-efficiency",
+      "target": {
+        "type": "bucket",
+        "x": 19,
+        "y": -2.5,
+        "w": 1.2,
+        "h": 1.0
+      },
+      "obstacles": [
+        {
+          "type": "rect",
+          "x1": 9,
+          "y1": -3,
+          "x2": 10,
+          "y2": 1,
+          "sprite": "counter"
+        }
+      ],
+      "collectibles": [],
+      "solution": "-0.03x^2 + 0.41x",
+      "hint": "Đường càng thoải càng ít tốn năng lượng.",
+      "difficulty": {
+        "rank": 10,
+        "tier": "Medium",
+        "previewUnits": 3.0,
+        "energyFactor": 1.253,
+        "boss": true
+      },
+      "energy": 24.4,
+      "stars": {
+        "energy2": 21.5,
+        "formulaMaxLen": 16
+      },
+      "modifiers": {}
+    },
+    {
+      "id": "3-1",
+      "world": 3,
+      "name": "Bush",
+      "nameVi": "Bụi rậm",
+      "skill": "abs",
+      "target": {
+        "type": "urinal",
+        "x": 12,
+        "y": 0,
+        "w": 1.0,
+        "h": 1.2
+      },
+      "obstacles": [
+        {
+          "type": "rect",
+          "x1": 5,
+          "y1": -3,
+          "x2": 7,
+          "y2": 2,
+          "sprite": "bush"
+        },
+        {
+          "type": "rect",
+          "x1": 5,
+          "y1": 4,
+          "x2": 7,
+          "y2": 10,
+          "sprite": "branch"
+        }
+      ],
+      "collectibles": [],
+      "solution": "3 - 0.5*abs(x-6)",
+      "hint": "abs() tạo góc nhọn chữ V.",
+      "difficulty": {
+        "rank": 11,
+        "tier": "Medium",
+        "previewUnits": 2.0,
+        "energyFactor": 1.347,
+        "boss": false
+      },
+      "energy": 17.4,
+      "stars": {
+        "energy2": 14.2,
+        "formulaMaxLen": 16
+      },
+      "modifiers": {}
+    },
+    {
+      "id": "3-2",
+      "world": 3,
+      "name": "Slalom",
+      "nameVi": "Slalom",
+      "skill": "sin",
+      "target": {
+        "type": "urinal",
+        "x": 11,
+        "y": -2,
+        "w": 1.0,
+        "h": 1.2
+      },
+      "obstacles": [
+        {
+          "type": "rect",
+          "x1": 1.37,
+          "y1": -3,
+          "x2": 1.77,
+          "y2": 0.5,
+          "sprite": "pole"
+        },
+        {
+          "type": "rect",
+          "x1": 4.51,
+          "y1": -0.5,
+          "x2": 4.91,
+          "y2": 10,
+          "sprite": "pole"
+        },
+        {
+          "type": "rect",
+          "x1": 7.65,
+          "y1": -3,
+          "x2": 8.05,
+          "y2": 0.5,
+          "sprite": "pole"
+        }
+      ],
+      "collectibles": [],
+      "solution": "2sin(x)",
+      "hint": "Cột trên dưới xen kẽ, khoảng cách ≈ π.",
+      "difficulty": {
+        "rank": 12,
+        "tier": "Medium",
+        "previewUnits": 2.0,
+        "energyFactor": 1.322,
+        "boss": false
+      },
+      "energy": 23.7,
+      "stars": {
+        "energy2": 19.6,
+        "formulaMaxLen": 9
+      },
+      "modifiers": {}
+    },
+    {
+      "id": "3-3",
+      "world": 3,
+      "name": "Amplitude & Period",
+      "nameVi": "Biên độ và chu kỳ",
+      "skill": "sin-ab",
+      "target": {
+        "type": "urinal",
+        "x": 12,
+        "y": 0,
+        "w": 1.0,
+        "h": 1.2
+      },
+      "obstacles": [
+        {
+          "type": "rect",
+          "x1": 2.8,
+          "y1": -3,
+          "x2": 3.2,
+          "y2": 1,
+          "sprite": "pole"
+        },
+        {
+          "type": "rect",
+          "x1": 8.8,
+          "y1": -1,
+          "x2": 9.2,
+          "y2": 10,
+          "sprite": "pole"
+        }
+      ],
+      "collectibles": [
+        {
+          "x": 6,
+          "y": 0
+        }
+      ],
+      "solution": "2.5sin(pi*x/6)",
+      "hint": "a·sin(bx): a là biên độ, b quyết định chu kỳ.",
+      "difficulty": {
+        "rank": 13,
+        "tier": "Medium",
+        "previewUnits": 2.0,
+        "energyFactor": 1.297,
+        "boss": false
+      },
+      "energy": 20.0,
+      "stars": {
+        "energy2": 16.8,
+        "formulaMaxLen": 16
+      },
+      "modifiers": {}
+    },
+    {
+      "id": "3-4",
+      "world": 3,
+      "name": "Lanterns",
+      "nameVi": "Đèn lồng",
+      "skill": "trend-plus-wave",
+      "target": {
+        "type": "urinal",
+        "x": 16,
+        "y": 6.4,
+        "w": 1.0,
+        "h": 1.2
+      },
+      "obstacles": [
+        {
+          "type": "circle",
+          "cx": 2,
+          "cy": 0.8,
+          "r": 0.4,
+          "sprite": "lantern"
+        },
+        {
+          "type": "circle",
+          "cx": 6,
+          "cy": 2.4,
+          "r": 0.4,
+          "sprite": "lantern"
+        },
+        {
+          "type": "circle",
+          "cx": 10,
+          "cy": 4.0,
+          "r": 0.4,
+          "sprite": "lantern"
+        },
+        {
+          "type": "circle",
+          "cx": 14,
+          "cy": 5.6,
+          "r": 0.4,
+          "sprite": "lantern"
+        }
+      ],
+      "collectibles": [],
+      "solution": "0.4x + 1.5sin(pi*x/4)",
+      "hint": "Xu hướng tăng + dao động.",
+      "difficulty": {
+        "rank": 14,
+        "tier": "Medium",
+        "previewUnits": 2.0,
+        "energyFactor": 1.272,
+        "boss": false
+      },
+      "energy": 26.2,
+      "stars": {
+        "energy2": 22.3,
+        "formulaMaxLen": 21
+      },
+      "modifiers": {}
+    },
+    {
+      "id": "3-5",
+      "world": 3,
+      "name": "M Gates",
+      "nameVi": "Boss: Cổng chữ M",
+      "skill": "periodic-combo",
+      "target": {
+        "type": "urinal",
+        "x": 12,
+        "y": 0,
+        "w": 1.0,
+        "h": 1.2
+      },
+      "obstacles": [
+        {
+          "type": "rect",
+          "x1": 2.85,
+          "y1": -3,
+          "x2": 3.15,
+          "y2": 2.3,
+          "sprite": "gate"
+        },
+        {
+          "type": "rect",
+          "x1": 2.85,
+          "y1": 3.7,
+          "x2": 3.15,
+          "y2": 10,
+          "sprite": "gate"
+        },
+        {
+          "type": "rect",
+          "x1": 5.85,
+          "y1": -3,
+          "x2": 6.15,
+          "y2": -0.7,
+          "sprite": "gate"
+        },
+        {
+          "type": "rect",
+          "x1": 5.85,
+          "y1": 0.7,
+          "x2": 6.15,
+          "y2": 10,
+          "sprite": "gate"
+        },
+        {
+          "type": "rect",
+          "x1": 8.85,
+          "y1": -3,
+          "x2": 9.15,
+          "y2": 2.3,
+          "sprite": "gate"
+        },
+        {
+          "type": "rect",
+          "x1": 8.85,
+          "y1": 3.7,
+          "x2": 9.15,
+          "y2": 10,
+          "sprite": "gate"
+        }
+      ],
+      "collectibles": [],
+      "solution": "1.5 - 1.5cos(pi*x/3)",
+      "alt": [
+        "(3/pi)*acos(cos(pi*x/3))"
+      ],
+      "hint": "Đi qua (3,3), (6,0), (9,3), (12,0).",
+      "difficulty": {
+        "rank": 15,
+        "tier": "Hard",
+        "previewUnits": 2.0,
+        "energyFactor": 1.126,
+        "boss": true
+      },
+      "energy": 19.2,
+      "stars": {
+        "energy2": 18.4,
+        "formulaMaxLen": 20
+      },
+      "modifiers": {}
+    },
+    {
+      "id": "4-1",
+      "world": 4,
+      "name": "Headwind",
+      "nameVi": "Gió ngược",
+      "skill": "compensation",
+      "target": {
+        "type": "urinal",
+        "x": 10,
+        "y": 0,
+        "w": 1.0,
+        "h": 1.2
+      },
+      "obstacles": [],
+      "collectibles": [],
+      "modifiers": {
+        "wind": "-0.05x^2"
+      },
+      "solution": "0.05x^2",
+      "hint": "Gió kéo tia xuống -0.05x². Bù lại đi.",
+      "difficulty": {
+        "rank": 16,
+        "tier": "Hard",
+        "previewUnits": 1.0,
+        "energyFactor": 1.221,
+        "boss": false
+      },
+      "energy": 11.6,
+      "stars": {
+        "energy2": 10.2,
+        "formulaMaxLen": 9
+      }
+    },
+    {
+      "id": "4-2",
+      "world": 4,
+      "name": "Tunnel",
+      "nameVi": "Đường hầm",
+      "skill": "piecewise",
+      "target": {
+        "type": "bucket",
+        "x": 10,
+        "y": -2.5,
+        "w": 1.2,
+        "h": 1.0
+      },
+      "obstacles": [
+        {
+          "type": "rect",
+          "x1": 2,
+          "y1": -3,
+          "x2": 8,
+          "y2": 1,
+          "sprite": "wall"
+        },
+        {
+          "type": "rect",
+          "x1": 2,
+          "y1": 3,
+          "x2": 8,
+          "y2": 10,
+          "sprite": "wall"
+        }
+      ],
+      "collectibles": [],
+      "solution": "x < 2 ? x : (x < 8 ? 2 : 2 - 1.25(x-8)^2)",
+      "hint": "Dùng toán tử điều kiện: cond ? a : b",
+      "difficulty": {
+        "rank": 17,
+        "tier": "Hard",
+        "previewUnits": 1.0,
+        "energyFactor": 1.196,
+        "boss": false
+      },
+      "energy": 16.0,
+      "stars": {
+        "energy2": 14.3,
+        "formulaMaxLen": 29
+      },
+      "modifiers": {}
+    },
+    {
+      "id": "4-3",
+      "world": 4,
+      "name": "Mirror",
+      "nameVi": "Gương",
+      "skill": "reflection",
+      "target": {
+        "type": "urinal",
+        "x": 4,
+        "y": 4,
+        "w": 1.0,
+        "h": 1.2
+      },
+      "obstacles": [
+        {
+          "type": "rect",
+          "x1": 3,
+          "y1": 1,
+          "x2": 3.3,
+          "y2": 10,
+          "sprite": "glass"
+        }
+      ],
+      "collectibles": [],
+      "modifiers": {
+        "mirrorX": 10
+      },
+      "solution": "x/4",
+      "hint": "Sau khi chạm gương, tia quay ngược lại nhưng x vẫn tiếp tục tăng.",
+      "difficulty": {
+        "rank": 18,
+        "tier": "Hard",
+        "previewUnits": 1.0,
+        "energyFactor": 1.171,
+        "boss": false
+      },
+      "energy": 18.8,
+      "stars": {
+        "energy2": 17.0,
+        "formulaMaxLen": 5
+      }
+    },
+    {
+      "id": "4-4",
+      "world": 4,
+      "name": "Spinning Fan",
+      "nameVi": "Quạt quay",
+      "skill": "arc-length-timing",
+      "target": {
+        "type": "urinal",
+        "x": 14,
+        "y": 0,
+        "w": 1.0,
+        "h": 1.2
+      },
+      "obstacles": [],
+      "collectibles": [],
+      "modifiers": {
+        "fan": {
+          "x1": 7.8,
+          "x2": 8.2,
+          "period": 4.0,
+          "openFrom": 2.5,
+          "openTo": 3.5
+        }
+      },
+      "solution": "1.6sin(2x)",
+      "hint": "Đường thẳng tới quá sớm. Làm đường dài ra để tới đúng lúc quạt hở.",
+      "difficulty": {
+        "rank": 19,
+        "tier": "Hard",
+        "previewUnits": 1.0,
+        "energyFactor": 1.145,
+        "boss": false
+      },
+      "energy": 37.2,
+      "stars": {
+        "energy2": 34.3,
+        "formulaMaxLen": 12
+      }
+    },
+    {
+      "id": "4-5",
+      "world": 4,
+      "name": "The Final Toilet",
+      "nameVi": "Final Boss: Cái bồn cuối cùng",
+      "skill": "everything",
+      "target": {
+        "type": "golden-toilet",
+        "x": 18,
+        "y": 2,
+        "w": 1.0,
+        "h": 1.2
+      },
+      "obstacles": [
+        {
+          "type": "rect",
+          "x1": 8,
+          "y1": -3,
+          "x2": 9,
+          "y2": 0.5,
+          "sprite": "barrier"
+        }
+      ],
+      "collectibles": [
+        {
+          "x": 4,
+          "y": 0.25
+        },
+        {
+          "x": 13,
+          "y": 0.82
+        }
+      ],
+      "modifiers": {
+        "wind": "-0.02x^2",
+        "movingTarget": {
+          "axis": "y",
+          "amplitude": 2,
+          "omega": 1.2
+        }
+      },
+      "solution": "0.02x^2 + 0.063x",
+      "hint": "Bồn di chuyển theo thời gian. Tính thời gian bay = độ dài cung / tốc độ.",
+      "difficulty": {
+        "rank": 20,
+        "tier": "Final",
+        "previewUnits": 0.0,
+        "energyFactor": 1.12,
+        "boss": true
+      },
+      "energy": 19.7,
+      "stars": {
+        "energy2": 18.5,
+        "formulaMaxLen": 16
+      }
+    }
+  ]
+}
