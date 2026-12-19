@@ -60,6 +60,19 @@ describe('saved progress', () => {
     expect((await load(storage)).getState().stars).toEqual({ '1-1': 2 })
   })
 
+  it('remembers each level that was won with the grid off once', async () => {
+    const storage = memoryStorage()
+    const { recordEyeballed } = (await load(storage)).getState()
+    recordEyeballed('1-2')
+    recordEyeballed('1-2')
+    recordEyeballed('1-1')
+    expect([...(await load(storage)).getState().eyeballed].sort()).toEqual(['1-1', '1-2'])
+  })
+
+  it.each(['not json', '{}', '[3, "9-9", null]'])('ignores saved badge garbage: %s', async (saved) => {
+    expect((await load({ getItem: () => saved })).getState().eyeballed).toEqual([])
+  })
+
   it.each(['not json', 'null', '[3]', '{"1-1":4,"1-2":"3","9-9":3}'])('ignores saved garbage: %s', async (saved) => {
     expect((await load(memoryStorage(saved))).getState().stars).toEqual({})
   })
@@ -74,6 +87,8 @@ describe('saved progress', () => {
   ])('still counts when storage is %s', async (_, storage) => {
     const progress = await load(storage)
     progress.getState().recordStars('1-1', 3)
+    progress.getState().recordEyeballed('1-1')
+    expect(progress.getState().eyeballed).toEqual(['1-1'])
     expect(progress.getState().stars).toEqual({ '1-1': 3 })
   })
 })

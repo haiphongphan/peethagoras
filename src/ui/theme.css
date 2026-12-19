@@ -450,6 +450,7 @@ button:disabled {
 }
 
 .level-node {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -480,6 +481,13 @@ button:disabled {
 /* Not in Figma: levels that are still locked in an open world. */
 .world-card:not(.locked) .level-node:disabled {
   opacity: 0.45;
+}
+
+.eyeballed-badge {
+  position: absolute;
+  top: calc(-12 * var(--px));
+  right: calc(-10 * var(--px));
+  width: calc(28 * var(--px));
 }
 
 .star-rating {
@@ -708,16 +716,8 @@ button:disabled {
   font: 600 calc(35 * var(--px)) var(--font-title);
 }
 
-.shot-result.won {
-  background: var(--pee);
-}
-
 .shot-result.lost strong {
   color: var(--crate);
-}
-
-.stars {
-  font-size: calc(28 * var(--px));
 }
 
 .gameplay-footer {
@@ -831,4 +831,286 @@ button:disabled {
 
 .piss-button {
   width: calc(249 * var(--px));
+}
+
+/* Figma: 04 / Win modal (2:20) */
+.result-modal {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #192e4b;
+  color: var(--navy);
+  line-height: normal;
+  overflow: hidden;
+}
+
+.result-modal[open] {
+  display: grid;
+  place-content: center;
+  animation: modal-in 0.2s ease-out;
+}
+
+.result-modal.won {
+  --tone: #cff1df;
+}
+
+.modal-stage {
+  position: relative;
+  width: calc(1920 * var(--px));
+  height: calc(1080 * var(--px));
+}
+
+.modal-backdrop {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.modal-context {
+  position: absolute;
+  top: calc(67 * var(--px));
+  left: calc(86 * var(--px));
+  margin: 0;
+  color: #b8c9d5;
+  font-size: calc(23 * var(--px));
+  text-transform: uppercase;
+  white-space: pre;
+}
+
+.modal-context span:last-child {
+  position: absolute;
+  left: calc(1531 * var(--px));
+  font-size: calc(21 * var(--px));
+}
+
+.modal-dialog {
+  position: absolute;
+  top: calc(219 * var(--px));
+  left: calc(353 * var(--px));
+  display: flex;
+  align-items: center;
+  gap: calc(32 * var(--px));
+  width: calc(1214 * var(--px));
+  height: calc(658 * var(--px));
+  padding: calc(31 * var(--px));
+  border: calc(3 * var(--px)) solid #0d223f;
+  border-radius: calc(38 * var(--px));
+  background: var(--cream);
+  box-shadow: 0 calc(15 * var(--px)) calc(25 * var(--px)) #0a172ea6;
+}
+
+.mascot-vignette {
+  position: relative;
+  flex: none;
+  width: calc(470 * var(--px));
+  height: calc(590 * var(--px));
+  border-radius: calc(27 * var(--px));
+  background: var(--tone);
+}
+
+.mascot-vignette > * {
+  position: absolute;
+}
+
+.vignette-decorations {
+  width: 100%;
+  height: 100%;
+}
+
+.vignette-mascot {
+  top: calc(89.83 * var(--px));
+  left: calc(35.5 * var(--px));
+  width: calc(400 * var(--px));
+}
+
+.run-result-badge {
+  top: calc(29 * var(--px));
+  left: calc(31 * var(--px));
+  padding: calc(7 * var(--px)) calc(12 * var(--px));
+  border: calc(3 * var(--px)) solid var(--navy);
+  border-radius: calc(11 * var(--px));
+  background: var(--cream);
+  font-size: calc(15 * var(--px));
+  white-space: pre;
+}
+
+.result-and-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(17 * var(--px));
+  width: calc(620 * var(--px));
+  white-space: nowrap;
+}
+
+.result-and-actions p {
+  margin: 0;
+}
+
+.result-labels {
+  display: flex;
+  gap: calc(12 * var(--px));
+}
+
+.result-label {
+  padding: calc(6 * var(--px)) calc(12 * var(--px));
+  border-radius: calc(10 * var(--px));
+  background: var(--tone);
+  font-size: calc(16 * var(--px));
+  white-space: pre;
+}
+
+.result-label.eyeballed {
+  background: var(--pee);
+}
+
+.win-headline {
+  font: 600 calc(39 * var(--px)) / normal var(--font-title);
+}
+
+.win-headline h1 {
+  margin: 0;
+  font-size: calc(82 * var(--px));
+  font-weight: inherit;
+}
+
+.victory-stars {
+  display: flex;
+  gap: calc(12 * var(--px));
+}
+
+.victory-star {
+  display: grid;
+  place-items: center;
+  width: calc(72 * var(--px));
+  height: calc(72 * var(--px));
+}
+
+.victory-star img {
+  width: calc(58.56 * var(--px));
+  rotate: -12deg;
+}
+
+.victory-star:nth-child(2) img {
+  width: calc(71.52 * var(--px));
+  rotate: none;
+}
+
+.victory-star:nth-child(3) img {
+  rotate: 12deg;
+}
+
+.score-stats {
+  display: flex;
+  gap: calc(12 * var(--px));
+  margin: 0;
+}
+
+.score-stats div {
+  display: grid;
+  align-content: start;
+  gap: calc(4 * var(--px));
+  width: calc(289 * var(--px));
+  height: calc(78 * var(--px));
+  padding: calc(7 * var(--px)) calc(14 * var(--px));
+  border-radius: calc(13 * var(--px));
+  background: #f1ead7;
+}
+
+.score-stats dt {
+  color: var(--slate);
+  font-size: calc(17 * var(--px));
+}
+
+.score-stats dd {
+  margin: 0;
+  font: 600 calc(29 * var(--px)) / normal var(--font-title);
+}
+
+.result-actions {
+  display: flex;
+  gap: calc(13 * var(--px));
+  width: calc(595 * var(--px));
+}
+
+/* Narrower than in Figma, which has no map button. */
+.result-actions .button {
+  width: calc(128 * var(--px));
+  height: calc(64 * var(--px));
+  white-space: pre;
+}
+
+.result-actions .button-primary {
+  flex: 1;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The timing of the Figma prototype: one 2 s loop, each star 0.1 s after the last. */
+@media (prefers-reduced-motion: no-preference) {
+  .victory-star.earned {
+    animation:
+      star-jump 2s infinite,
+      star-squash 2s infinite;
+  }
+
+  .victory-star:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  .victory-star:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+}
+
+@keyframes star-jump {
+  0%,
+  7% {
+    translate: 0;
+    animation-timing-function: ease-out;
+  }
+  18.5% {
+    translate: 0 calc(-24 * var(--px));
+    animation-timing-function: ease-in;
+  }
+  29% {
+    translate: 0;
+    animation-timing-function: ease-out;
+  }
+  36% {
+    translate: 0 calc(-5 * var(--px));
+    animation-timing-function: ease-in-out;
+  }
+  42%,
+  100% {
+    translate: 0;
+  }
+}
+
+@keyframes star-squash {
+  0%,
+  7% {
+    scale: 1;
+    animation-timing-function: ease-in;
+  }
+  12.5% {
+    scale: 0.92 0.9;
+    animation-timing-function: ease-out;
+  }
+  21.5% {
+    scale: 1.15;
+    animation-timing-function: ease-in-out;
+  }
+  31.5%,
+  100% {
+    scale: 1;
+  }
 }

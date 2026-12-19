@@ -46,6 +46,14 @@ describe('game', () => {
     expect(saved()).toBe(3)
   })
 
+  it('keeps the formula on a retry', () => {
+    game().setExpr('4x/15')
+    game().fire()
+    game().finishShot()
+    game().retry()
+    expect(game()).toMatchObject({ expr: '4x/15', shot: null, shotDone: false })
+  })
+
   it('goes back to aiming when the formula or the level changes', () => {
     for (const change of [() => game().setExpr('x'), () => game().selectLevel('2-4')]) {
       game().setExpr('0')
@@ -61,10 +69,35 @@ describe('game', () => {
         game().selectLevel(id)
         game().setExpr(solution)
         game().fire()
-        return game().shot
+        const { simulation, stars } = game().shot!
+        return { simulation, stars }
       })
     const before = play()
     useSettings.getState().toggleGrid()
     expect(play()).toEqual(before)
+    useSettings.getState().toggleGrid()
+  })
+
+  it('gives the EYEBALLED IT badge to a win that was fired with the grid off', () => {
+    const saved = () => useProgress.getState().eyeballed
+    const shoot = (expr: string) => {
+      game().setExpr(expr)
+      game().fire()
+    }
+    shoot('4x/15')
+    // Too late: the shot was aimed with the grid on.
+    useSettings.getState().toggleGrid()
+    game().finishShot()
+    expect(saved()).toEqual([])
+
+    shoot('0')
+    game().finishShot()
+    expect(saved()).toEqual([])
+
+    shoot('4x/15')
+    useSettings.getState().toggleGrid()
+    game().finishShot()
+    expect(game().shot!.eyeballed).toBe(true)
+    expect(saved()).toEqual(['1-5'])
   })
 })

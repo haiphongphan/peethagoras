@@ -1,3 +1,4 @@
+import { formulaLength } from '../engine/scoring.ts'
 import type { Difficulty, Level, LoseReason, Simulation } from '../engine/types.ts'
 import type { WorldStatus } from '../store/progress.ts'
 
@@ -37,6 +38,15 @@ export const COPY = {
   fire: 'PISS!',
   winTitle: 'BULLSEYE PISS!',
   winSub: 'Not a single drop on the floor.',
+  winHeader: 'BLADDER EMPTIED',
+  winBadge: '✦  BOWL HIT',
+  success: 'SUCCESS',
+  eyeballed: 'EYEBALLED IT',
+  peeUsed: 'Pee used',
+  formulaLength: 'Formula length',
+  next: 'Next',
+  retry: 'Retry',
+  share: 'Share',
   loseTitle: 'Missed. Gross!',
 } as const
 
@@ -69,6 +79,12 @@ export function contentText(levels: readonly Level[], noun: 'PUZZLES' | 'LEVELS'
 /** Rank and tier as on the Figma maps: "#7 EASY", "#10 MEDIUM BOSS". */
 export function tierText({ rank, tier, boss }: Difficulty): string {
   return `#${rank} ${tier.toUpperCase()}${boss ? ` ${COPY.boss}` : ''}`
+}
+
+/** "13 chars", counted the same way as for the third star. */
+export function lengthText(expr: string): string {
+  const length = formulaLength(expr)
+  return `${length} ${length === 1 ? 'char' : 'chars'}`
 }
 
 const SPRITE_NAMES: Record<string, string> = {

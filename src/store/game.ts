@@ -6,10 +6,13 @@ import { simulate } from '../engine/simulate.ts'
 import type { Level, Simulation } from '../engine/types.ts'
 import { getLevel, LEVELS } from '../levels/index.ts'
 import { useProgress } from './progress.ts'
+import { useSettings } from './settings.ts'
 
 export interface Shot {
   simulation: Simulation
   stars: Stars
+  /** Won with the grid off at the moment of firing. Cosmetic: earns the EYEBALLED IT badge. */
+  eyeballed: boolean
 }
 
 interface GameStore {
@@ -20,6 +23,8 @@ interface GameStore {
   shotDone: boolean
   selectLevel: (id: string) => void
   setExpr: (expr: string) => void
+  /** Back to aiming with the same formula. */
+  retry: () => void
   fire: () => void
   finishShot: () => void
 }
@@ -32,17 +37,21 @@ export const useGame = create<GameStore>()((set, get) => ({
   ...NO_SHOT,
   selectLevel: (id) => set({ level: getLevel(id), expr: '', ...NO_SHOT }),
   setExpr: (expr) => set({ expr, ...NO_SHOT }),
+  retry: () => set(NO_SHOT),
   fire: () => {
     const { level, expr, shot, shotDone } = get()
     if (shot && !shotDone) return
     const { evaluate } = compileFunction(expr)
     if (!evaluate) return
     const simulation = simulate(level, evaluate)
-    set({ shot: { simulation, stars: countStars(level, simulation, expr) }, shotDone: false })
+    const eyeballed = simulation.result === 'win' && !useSettings.getState().gridOn
+    set({ shot: { simulation, stars: countStars(level, simulation, expr), eyeballed }, shotDone: false })
   },
   finishShot: () => {
     const { level, shot } = get()
-    if (shot) useProgress.getState().recordStars(level.id, shot.stars)
+    const { recordStars, recordEyeballed } = useProgress.getState()
+    if (shot) recordStars(level.id, shot.stars)
+    if (shot?.eyeballed) recordEyeballed(level.id)
     set({ shotDone: true })
   },
 }))

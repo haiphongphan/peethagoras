@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { countStars } from '../src/engine/scoring.ts'
-import { LEVELS, getLevel } from '../src/levels/index.ts'
+import { LEVELS, getLevel, levelAfter } from '../src/levels/index.ts'
 import reference from './fixtures/python-reference.json' with { type: 'json' }
 import { shoot } from './helpers.ts'
 
@@ -9,6 +9,13 @@ describe('level data', () => {
     const ids = [1, 2, 3, 4].flatMap((world) => [1, 2, 3, 4, 5].map((n) => `${world}-${n}`))
     expect(LEVELS.map(({ id }) => id)).toEqual(ids)
   })
+
+  it.each([
+    ['1-1', '1-2'],
+    ['1-5', '2-1'],
+    ['4-5', undefined],
+    ['9-9', undefined],
+  ])('levelAfter(%s) is %s', (id, next) => expect(levelAfter(id)?.id).toBe(next))
 
   it('uses only known target, obstacle and modifier types', () => {
     for (const { target, obstacles, modifiers } of LEVELS) {

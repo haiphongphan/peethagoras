@@ -9,6 +9,7 @@ export type StarRecord = Readonly<Record<string, Stars>>
 export type WorldStatus = 'cleared' | 'current' | 'locked'
 
 export const PROGRESS_KEY = 'peethagoras.progress'
+export const EYEBALLED_KEY = 'peethagoras.eyeballed'
 
 export const STARS_PER_LEVEL = 3
 
@@ -54,6 +55,11 @@ function readProgress(): StarRecord {
   return Object.fromEntries(entries) as StarRecord
 }
 
+function readEyeballed(): string[] {
+  const saved = readSaved(EYEBALLED_KEY)
+  return Array.isArray(saved) ? LEVELS.map(({ id }) => id).filter((id) => saved.includes(id)) : []
+}
+
 function write(key: string, value: unknown): void {
   try {
     localStorage.setItem(key, JSON.stringify(value))
@@ -64,17 +70,28 @@ function write(key: string, value: unknown): void {
 
 interface ProgressStore {
   stars: StarRecord
+  /** Ids of the levels won with the grid off. Cosmetic only. */
+  eyeballed: readonly string[]
   /** Keeps the best result. */
   recordStars: (id: string, stars: Stars) => void
+  recordEyeballed: (id: string) => void
 }
 
 export const useProgress = create<ProgressStore>()((set, get) => ({
   stars: readProgress(),
+  eyeballed: readEyeballed(),
   recordStars: (id, earned) => {
     const { stars } = get()
     if (earned <= starsOf(stars, id)) return
     const updated = { ...stars, [id]: earned }
     set({ stars: updated })
     write(PROGRESS_KEY, updated)
+  },
+  recordEyeballed: (id) => {
+    const { eyeballed } = get()
+    if (eyeballed.includes(id)) return
+    const updated = [...eyeballed, id]
+    set({ eyeballed: updated })
+    write(EYEBALLED_KEY, updated)
   },
 }))
