@@ -1,7 +1,8 @@
 import katex from 'katex'
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import { compileFunction } from '../engine/parse.ts'
 import { useGame } from '../store/game.ts'
+import Button from './Button.tsx'
 import { COPY } from './copy.ts'
 import { formulaToTex } from './formulaTex.ts'
 import PissButton from './PissButton.tsx'
@@ -11,6 +12,7 @@ export default function FormulaInput() {
   const setExpr = useGame((state) => state.setExpr)
   const fire = useGame((state) => state.fire)
   const pissing = useGame((state) => state.shot !== null && !state.shotDone)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   const { error } = useMemo(() => compileFunction(expr), [expr])
   const formula = useMemo(
@@ -27,13 +29,14 @@ export default function FormulaInput() {
         fire()
       }}
     >
-      <label className="formula-label" htmlFor="formula">
-        {COPY.inputLabel}
-      </label>
-      <div className="formula-row">
+      <div className="formula-editor">
+        <label className="formula-label" htmlFor="formula">
+          {COPY.inputLabel}
+        </label>
         <div className="formula-field">
           <span aria-hidden="true">f(x) =</span>
           <input
+            ref={inputRef}
             id="formula"
             value={expr}
             autoComplete="off"
@@ -48,17 +51,28 @@ export default function FormulaInput() {
             }}
           />
         </div>
-        <PissButton disabled={error !== null || pissing} />
+        <div id="formula-feedback" className="formula-feedback" aria-live="polite">
+          {error && !empty && <span className="formula-error">{error.message.en}</span>}
+          {formula && (
+            <>
+              <span className="formula-preview-label">{COPY.preview}</span>
+              {/* KaTeX output for a formula that passed the allow-list parser */}
+              <span dangerouslySetInnerHTML={{ __html: formula }} />
+            </>
+          )}
+        </div>
       </div>
-      <div id="formula-feedback" className="formula-feedback" aria-live="polite">
-        {error && !empty && <span className="formula-error">{error.message.en}</span>}
-        {formula && (
-          <>
-            <span className="formula-preview-label">{COPY.preview}</span>
-            {/* KaTeX output for a formula that passed the allow-list parser */}
-            <span dangerouslySetInnerHTML={{ __html: formula }} />
-          </>
-        )}
+      <div className="launch-controls">
+        <Button
+          variant="secondary"
+          onClick={() => {
+            setExpr('')
+            inputRef.current?.focus()
+          }}
+        >
+          {COPY.clear}
+        </Button>
+        <PissButton disabled={error !== null || pissing} />
       </div>
     </form>
   )

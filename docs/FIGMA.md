@@ -13,11 +13,18 @@ Build a node link like this: `https://www.figma.com/design/9jROIdG2uN2M10oDOCwJR
 |---|---|
 | 01 / Main menu | `2:2` |
 | 02 / World map | `2:7` |
+| City Park / Stadium islands, unlocked colors (below the World map frame, the grey ones inside it are the locked look) | `28:186` / `28:242` |
 | 03 / Gameplay (HUD, formula input, PISS! button) | `2:15` |
 | 04 / Win modal | `2:20` |
 | 05 / Lose modal | `2:22` |
 | UI kit (Button Primary / Secondary / Accent, stars, energy bar, **Toggle / Grid** On/Off `15:196`) | `2:57472` |
 | Grid toggle instance in the gameplay HUD (next to Pause) | `15:197` |
+
+The pause button in `03 / Gameplay` is not in the game: its place shows the tier chip from the map headers (`#7 EASY`, coral for bosses). The yellow `#FFD93D` on Page 1 is `--pee` (`#FFD52E`) in the game.
+
+The game header also has a `‹ Map` button on the left that is not in the frame. Both result modals also have a `‹ Map` button, and the win modal has an `EYEBALLED IT` badge next to the `LEVEL … / SUCCESS` label after a win with the grid off. Such a level gets a yellow eye badge on its node in the world map. The lose modal's badge and reason heading change with the lose reason (the frame only shows the crates), and Hint swaps the comment line for the level's hint.
+
+The world map nodes also show the level's tier and, on bosses, a skull, so the nodes and world cards are 20 px taller than in the frame. The Settings screen has no frame: it reuses the bars, the paper and `Toggle / Grid`.
 
 Layers named `OLD … (hidden)` are the old water-gun mascots. Ignore them.
 

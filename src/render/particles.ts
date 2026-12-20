@@ -13,7 +13,8 @@ const DRIP_SIZE = 7
 const GROUND_Y = toPx({ x: 0, y: WORLD.yMin }).y
 
 const SPLASH_DROPS = 11
-const SPLASH_LIFE = 0.9
+/** Seconds */
+export const SPLASH_LIFE = 0.9
 const SPLASH_SPEED = 260
 const SPLAT_SPIKES = 11
 const SPLAT_RADIUS = 24

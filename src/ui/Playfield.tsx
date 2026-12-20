@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { fitCamera } from '../render/camera.ts'
+import { fitCamera, visibleView } from '../render/camera.ts'
 import { drawFrame } from '../render/drawFrame.ts'
 import type { Scene } from '../render/drawFrame.ts'
 import { createPlayback } from '../render/playback.ts'
@@ -9,20 +9,21 @@ import type { Sprites } from '../render/sprites.ts'
 import { useGame } from '../store/game.ts'
 import type { Shot } from '../store/game.ts'
 import { useSettings } from '../store/settings.ts'
+import { COPY } from './copy.ts'
 
 /** Turns the stores into what `drawFrame` needs. Wall-clock time is used for the replay only, never for game logic. */
 function createSceneReader(): (now: number) => Scene {
   let replay: { shot: Shot; playback: Playback; start: number } | null = null
 
   return (now) => {
-    const { level, shot, shotDone, finishShot } = useGame.getState()
+    const { level, shot, shotDone, lastMiss, finishShot } = useGame.getState()
     const { gridOn } = useSettings.getState()
-    if (!shot) return { level, gridOn, shot: null }
+    if (!shot) return { level, gridOn, shot: null, lastMiss: lastMiss?.path ?? null }
     if (replay?.shot !== shot) replay = { shot, playback: createPlayback(level, shot.simulation), start: now }
     const { playback, start } = replay
     const elapsed = (now - start) / 1000
     if (!shotDone && elapsed >= playback.duration) finishShot()
-    return { level, gridOn, shot: { playback, elapsed } }
+    return { level, gridOn, shot: { playback, elapsed }, lastMiss: null }
   }
 }
 
@@ -38,11 +39,15 @@ function fitToDisplay(canvas: HTMLCanvasElement): void {
 function render(canvas: HTMLCanvasElement, sprites: Sprites, scene: Scene): void {
   const ctx = canvas.getContext('2d')
   if (!ctx) return
-  const { scale, offsetX, offsetY } = fitCamera(canvas.width, canvas.height)
+  const { width, height } = canvas
+  // Not laid out yet
+  if (width === 0 || height === 0) return
+  const camera = fitCamera(width, height)
+  const { scale, offsetX, offsetY } = camera
   ctx.setTransform(1, 0, 0, 1, 0, 0)
-  ctx.clearRect(0, 0, canvas.width, canvas.height)
+  ctx.clearRect(0, 0, width, height)
   ctx.setTransform(scale, 0, 0, scale, offsetX, offsetY)
-  drawFrame(ctx, sprites, scene)
+  drawFrame(ctx, sprites, scene, visibleView(camera, width, height))
 }
 
 export default function Playfield() {
@@ -72,5 +77,5 @@ export default function Playfield() {
     return () => cancelAnimationFrame(frame)
   }, [])
 
-  return <canvas ref={canvasRef} className="playfield" role="img" aria-label="Playfield" />
+  return <canvas ref={canvasRef} className="playfield" role="img" aria-label={COPY.playfield} />
 }

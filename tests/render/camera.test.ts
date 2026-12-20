@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fitCamera, rectToPx, toPx } from '../../src/render/camera.ts'
+import { DESIGN_VIEW, fitCamera, rectToPx, toPx, visibleView } from '../../src/render/camera.ts'
 
 describe('toPx', () => {
   // Reference values from docs/FIGMA.md > Pixel mapping.
@@ -19,12 +19,25 @@ describe('rectToPx', () => {
 })
 
 describe('fitCamera', () => {
-  it('is the identity at the design size', () => {
-    expect(fitCamera(1280, 900)).toEqual({ scale: 1, offsetX: 0, offsetY: 0 })
+  it('shows the map frame without its header band', () => {
+    expect(fitCamera(1280, 810)).toEqual({ scale: 1, offsetX: 0, offsetY: -90 })
   })
 
-  it('letterboxes with one uniform scale', () => {
-    expect(fitCamera(3000, 1800)).toEqual({ scale: 2, offsetX: 220, offsetY: 0 })
-    expect(fitCamera(640, 1000)).toEqual({ scale: 0.5, offsetX: 0, offsetY: 275 })
+  it('uses one uniform scale, centered sideways and aligned to the top', () => {
+    expect(fitCamera(3000, 1620)).toEqual({ scale: 2, offsetX: 220, offsetY: -180 })
+    expect(fitCamera(640, 1000)).toEqual({ scale: 0.5, offsetX: 0, offsetY: -45 })
+  })
+})
+
+describe('visibleView', () => {
+  const view = (width: number, height: number) => visibleView(fitCamera(width, height), width, height)
+
+  it('is the map frame at the design size', () => {
+    expect(view(1280, 810)).toEqual(DESIGN_VIEW)
+  })
+
+  it('grows with the space around the map', () => {
+    expect(view(3000, 1620)).toEqual({ left: -110, right: 1390, bottom: 900 })
+    expect(view(640, 1000)).toEqual({ left: 0, right: 1280, bottom: 2090 })
   })
 })
