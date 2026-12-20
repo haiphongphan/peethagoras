@@ -293,6 +293,45 @@
     height: calc(58 * var(--px));
   }
 
+  .how-to-play-button {
+    width: calc(96 * var(--px));
+    height: calc(54 * var(--px));
+    font-size: calc(22 * var(--px));
+  }
+
+  .how-to-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(20 * var(--px));
+    width: calc(439 * var(--px));
+  }
+
+  .how-to-side {
+    gap: calc(20 * var(--px));
+  }
+
+  .how-to-panel {
+    padding: calc(20 * var(--px));
+    font-size: calc(16 * var(--px));
+  }
+
+  .how-to-panel h2 {
+    font-size: calc(26 * var(--px));
+  }
+
+  .how-to-steps li {
+    padding-left: calc(62 * var(--px));
+  }
+
+  .how-to-examples {
+    gap: calc(10 * var(--px));
+    font-size: calc(14 * var(--px));
+  }
+
+  .how-to-syntax div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
   /* Result modals: the picture on top, smaller */
   .modal-context {
     display: none;
@@ -577,6 +616,37 @@
   .settings-panel {
     width: calc(860 * var(--px));
     padding: calc(16 * var(--px)) calc(28 * var(--px));
+  }
+
+  .how-to-play-button {
+    height: 44px;
+  }
+
+  .how-to-content {
+    gap: calc(20 * var(--px));
+    width: calc(870 * var(--px));
+  }
+
+  .how-to-side {
+    align-content: start;
+    gap: calc(20 * var(--px));
+  }
+
+  .how-to-panel {
+    padding: calc(20 * var(--px));
+    font-size: calc(16 * var(--px));
+  }
+
+  .how-to-panel h2 {
+    font-size: calc(26 * var(--px));
+  }
+
+  .how-to-examples {
+    font-size: calc(14 * var(--px));
+  }
+
+  .how-to-syntax div {
+    grid-template-columns: calc(110 * var(--px)) 1fr;
   }
 
   /* The dialog fills the screen. */

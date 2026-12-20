@@ -9,7 +9,7 @@ import Button from './Button.tsx'
 import { contentText, COPY } from './copy.ts'
 import { showScreen } from './screen.ts'
 
-/** Figma: 01 / Main menu (2:2), without the Level Editor and Leaderboard buttons. */
+/** Figma: 01 / Main menu (2:2), with How to play instead of the Level Editor and Leaderboard buttons. */
 export default function MainMenuScreen() {
   return (
     <main className="screen main-menu">
@@ -39,9 +39,14 @@ export default function MainMenuScreen() {
               </svg>
               {COPY.play}
             </Button>
-            <Button variant="secondary" className="settings-button" onClick={() => showScreen('settings')}>
-              {COPY.settings}
-            </Button>
+            <div className="menu-row">
+              <Button variant="secondary" onClick={() => showScreen('how-to')}>
+                {COPY.howToPlay}
+              </Button>
+              <Button variant="secondary" onClick={() => showScreen('settings')}>
+                {COPY.settings}
+              </Button>
+            </div>
           </nav>
           <p className="mascot-callout">{COPY.mascotCallout}</p>
           <img className="speech-bubble" src={speechBubbleUrl} alt={COPY.speechBubble} />

@@ -28,6 +28,7 @@
   --coral: #ff6b6b;
   --crate: #e5484d;
   --pee: #ffd52e;
+  --pee-edge: #c8921a;
   --switch-off: #cbd5e1;
   /* From the Figma UI screens (Page 1) */
   --mint: #bfe8dd;
@@ -220,6 +221,12 @@ button:disabled {
   justify-content: center;
   gap: calc(14 * var(--px));
   height: calc(78 * var(--px));
+}
+
+.menu-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(17 * var(--px));
 }
 
 .play-button svg {
@@ -544,6 +551,127 @@ button:disabled {
   margin: calc(6 * var(--px)) 0 0;
   color: var(--slate);
   font-size: calc(17 * var(--px));
+}
+
+/* How to play: the Settings screen with more on it */
+.how-to .paper-stage {
+  place-content: safe center center;
+  overflow-y: auto;
+}
+
+.how-to-play-button {
+  height: calc(64 * var(--px));
+}
+
+.how-to-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(34 * var(--px));
+  width: calc(1640 * var(--px));
+  padding: calc(24 * var(--px)) 0;
+}
+
+.how-to-side {
+  display: grid;
+  gap: calc(28 * var(--px));
+}
+
+.how-to-panel {
+  margin: 0;
+  padding: calc(28 * var(--px)) calc(36 * var(--px));
+  border: calc(2.5 * var(--px)) solid var(--navy);
+  border-radius: calc(21 * var(--px));
+  background: var(--cream);
+  font-size: calc(19 * var(--px));
+}
+
+.how-to-panel h2 {
+  margin: 0;
+  font: 600 calc(31 * var(--px)) / normal var(--font-title);
+}
+
+.how-to-steps {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(20 * var(--px));
+  counter-reset: step;
+  list-style: none;
+}
+
+.how-to-steps li {
+  position: relative;
+  padding-left: calc(72 * var(--px));
+  counter-increment: step;
+}
+
+.how-to-steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-content: center;
+  width: calc(50 * var(--px));
+  height: calc(50 * var(--px));
+  border: calc(2.5 * var(--px)) solid var(--navy);
+  border-radius: 50%;
+  background: var(--pee);
+  font: 600 calc(27 * var(--px)) / 1 var(--font-title);
+}
+
+.how-to-steps p {
+  margin: calc(4 * var(--px)) 0 0;
+  color: var(--slate);
+}
+
+.how-to-examples {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(16 * var(--px));
+  margin-top: calc(14 * var(--px));
+}
+
+.how-to-examples figure {
+  margin: 0;
+  text-align: center;
+}
+
+.example-graph {
+  display: block;
+  width: 100%;
+}
+
+.how-to-examples figcaption {
+  display: grid;
+  margin-top: calc(8 * var(--px));
+}
+
+.how-to-examples code {
+  font: inherit;
+  white-space: nowrap;
+}
+
+.how-to-examples span,
+.how-to-syntax dt {
+  color: var(--slate);
+}
+
+.how-to-syntax {
+  display: grid;
+  gap: calc(10 * var(--px));
+  margin: calc(14 * var(--px)) 0 0;
+}
+
+.how-to-syntax div {
+  display: grid;
+  grid-template-columns: calc(200 * var(--px)) 1fr;
+  gap: calc(16 * var(--px));
+}
+
+.how-to-syntax dd {
+  margin: 0;
+  word-spacing: 0.35em;
 }
 
 /* Figma: 03 / Gameplay (2:15) */
