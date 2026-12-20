@@ -9,6 +9,10 @@ describe('formulaToTex', () => {
     ['abs(x)', '\\left| x\\right|'],
     ['sqrt(x)', '\\sqrt{ x}'],
     ['pi', '\\pi'],
+    ['0x', '0x'],
+    ['0,25x', '0.25x'],
+    ['min(x,2)', '\\operatorname{min}\\left( x, 2\\right)'],
+    ['0x^2+x', '0{x}^{2}+x'],
   ])('%s', (expr, tex) => {
     expect(formulaToTex(expr).replace(/\s/g, '')).toBe(tex.replace(/\s/g, ''))
   })

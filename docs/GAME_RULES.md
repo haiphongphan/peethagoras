@@ -8,6 +8,7 @@
 
 ## Input
 - The player types an expression in `x` (mathjs syntax). Allowed: `+ - * / ^`, parentheses, implicit multiplication (`2x`, `2sin(x)`), `pi`, `e`, `sin cos tan asin acos atan abs sqrt log exp floor ceil min max`, comparison operators and the conditional `cond ? a : b`.
+- Decimals can be written with a point or a comma: `0.25x` = `0,25x`. Directly inside `min`, `max` and `log` a comma separates the values, so decimals need a point there: `min(0.5x, 2)`.
 - Anything else (assignments, function definitions, `import`, matrices, units, strings) → reject with a friendly error before firing.
 - **f(0) rule:** `|f(0)| ≤ 0.1`, otherwise reject: "Tia nước phải bắt đầu từ vị trí nhân vật (f(0) = 0)".
 - Formula length (for stars) = number of characters after removing spaces.

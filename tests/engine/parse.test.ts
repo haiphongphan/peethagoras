@@ -47,6 +47,52 @@ describe('compileExpression', () => {
     expect(valueAt(expr, x)).toBeCloseTo(expected, 10)
   })
 
+  it.each<[string, number, number]>([
+    ['0,25x', 4, 1],
+    ['-0,3x^2 + 2,2x', 1, 1.9],
+    [',5x', 4, 2],
+    ['x + ,5', 4, 4.5],
+    ['1,0x', 4, 4],
+    ['2sin(0,5x)', 1, 2 * Math.sin(0.5)],
+    ['x < 2,5 ? 0,5 : 1,5', 3, 1.5],
+    ['0,25x + 0.25x', 4, 2],
+    // Still separates the values of a function that takes more than one
+    ['min(x,2)', 3, 2],
+    ['max(x+1,2)', 3, 4],
+    ['min (1,2)', 0, 1],
+    ['log(x,2)', 8, 3],
+    ['min(2(0,5x), 9)', 3, 3],
+    ['min(sin(0,5x), 9)', 1, Math.sin(0.5)],
+    ['0,5min(x,2)', 3, 1],
+  ])('takes a decimal comma: %s', (expr, x, expected) => {
+    expect(valueAt(expr, x)).toBeCloseTo(expected, 10)
+  })
+
+  it.each(['1,2,3', 'x,5', '0,', '0, 25', '(x),5'])('rejects %s', (expr) => {
+    expect(compileExpression(expr).error).not.toBeNull()
+  })
+
+  it('still counts the values of a function with one value', () => {
+    expect(compileExpression('sin(x,2)').error?.code).toBe('arguments')
+  })
+
+  it.each<[string, number, number]>([
+    ['0x', 3, 0],
+    ['0x+0x', 3, 0],
+    ['0x^2 + x', 3, 3],
+    ['x+0x', 3, 3],
+    ['2-0x(x+1)', 3, 2],
+    ['10x', 3, 30],
+    ['1.0x', 3, 3],
+    ['0.5x', 3, 1.5],
+  ])('reads 0x as zero times x, not as a hexadecimal number: %s', (expr, x, expected) => {
+    expect(valueAt(expr, x)).toBeCloseTo(expected, 10)
+  })
+
+  it.each(['0xff', '0x5', '0b1', '0o7'])('rejects %s, which is a number in code but not in math', (expr) => {
+    expect(compileExpression(expr).error?.code).toBe('name')
+  })
+
   it.each(['sqrt(x)', 'log(x)', 'acos(x - 1)'])('%s is NaN outside its domain, never complex', (expr) => {
     expect(valueAt(expr, -2)).toBeNaN()
   })
