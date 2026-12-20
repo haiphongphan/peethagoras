@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { getLevel, LEVELS } from '../../src/levels/index.ts'
-import { dripPositions } from '../../src/render/particles.ts'
-import { createPlayback, tipAt, visiblePath } from '../../src/render/playback.ts'
+import { dripLandings, dripPositions } from '../../src/render/particles.ts'
+import { createPlayback, directionAt, tipAt, visiblePath } from '../../src/render/playback.ts'
 import { makeLevel, shoot } from '../helpers.ts'
 
 describe('tipAt', () => {
@@ -19,6 +19,19 @@ describe('tipAt', () => {
 
   it('is the end of the visible path', () => {
     expect(visiblePath(track, 2)).toEqual([{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }])
+  })
+})
+
+describe('directionAt', () => {
+  const track = { path: [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 2 }], timeline: [0, 1, 3] }
+
+  it.each([
+    [0.5, { x: 1, y: 0 }],
+    [3, { x: 0, y: 1 }],
+    [0, { x: 1, y: 0 }],
+  ])('at t = %d', (t, { x, y }) => {
+    expect(directionAt(track, t).x).toBeCloseTo(x)
+    expect(directionAt(track, t).y).toBeCloseTo(y)
   })
 })
 
@@ -46,5 +59,13 @@ describe('createPlayback', () => {
     expect(playback.drips.map(({ point }) => Math.round(point.x))).toEqual([3, 6, 9])
     expect(dripPositions(playback, 0.4)).toHaveLength(0)
     expect(dripPositions(playback, 0.6)).toHaveLength(1)
+  })
+
+  it.each(LEVELS.map((level) => [level.id, level] as const))('%s: every drop has time to land', (_, level) => {
+    const { drips, duration } = createPlayback(level, shoot(level, level.solution))
+    for (const drip of drips) {
+      const times = Array.from({ length: 400 }, (_, i) => duration + i * 0.01)
+      expect(times.some((t) => dripLandings({ drips: [drip] }, t).length > 0)).toBe(true)
+    }
   })
 })

@@ -133,6 +133,38 @@ const ALLOWED_CHARACTERS = /^[\w\s.,+\-*/^()<>=!?:]*$/
 /** mathjs reads `x(x+1)` as a call of a function named x. Wrapping the name makes it a product. */
 const VARIABLE_BEFORE_PARENTHESIS = /(?<![A-Za-z_])(x|pi|e)(?=\s*\()/g
 
+/** mathjs reads 0x, 0b and 0o as the start of a hexadecimal, binary or octal number. */
+const NUMBER_PREFIX = /(?<![\w.])0(?=[xbo])/g
+
+/** Text up to a parenthesis that opens the values of a function, with the name of the function. */
+const CALL = /(?<![a-z_])([a-z]+)\s*$/i
+
+/** Text after which a number can start or go on, so that a comma here is a decimal comma. */
+const BEFORE_DECIMALS = /(?:\d|(?:^|[-+*/^(<>=?:])\s*)$/
+
+/**
+ * Turns decimal commas into points: 0,25x is 0.25x.
+ * Directly inside a function that takes several values, e.g. min(x,2), a comma separates them.
+ */
+function readDecimalCommas(expr: string): string {
+  /** For every open parenthesis: does a comma separate values in it? */
+  const separates: boolean[] = []
+  let read = ''
+  for (const [i, character] of [...expr].entries()) {
+    if (character === '(') separates.push((FUNCTIONS.get(CALL.exec(read)?.[1] ?? '')?.[1] ?? 1) > 1)
+    if (character === ')') separates.pop()
+    const decimal =
+      character === ',' && !separates.at(-1) && /\d/.test(expr[i + 1] ?? '') && BEFORE_DECIMALS.test(read)
+    read += decimal ? '.' : character
+  }
+  return read
+}
+
+/** What the player typed, in the way mathjs writes it. Everything that gives a formula to mathjs has to call this first. */
+export function normalizeFormula(expr: string): string {
+  return readDecimalCommas(expr).replace(NUMBER_PREFIX, '0 ')
+}
+
 function parseError(code: ParseErrorCode, en: string, vi: string): ParseError {
   return { code, message: { en, vi } }
 }
@@ -213,7 +245,7 @@ export function compileExpression(expr: string): CompileResult {
 
   let root: MathNode
   try {
-    root = math.parse(expr.replace(VARIABLE_BEFORE_PARENTHESIS, '($1)'))
+    root = math.parse(normalizeFormula(expr).replace(VARIABLE_BEFORE_PARENTHESIS, '($1)'))
   } catch {
     return fail(parseError('syntax', 'This formula is incomplete or mistyped.', 'Công thức bị thiếu hoặc gõ sai.'))
   }

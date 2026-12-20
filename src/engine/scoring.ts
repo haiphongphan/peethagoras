@@ -1,3 +1,4 @@
+import { WORLD } from './constants.ts'
 import type { Level, Simulation } from './types.ts'
 
 export type Stars = 0 | 1 | 2 | 3
@@ -10,6 +11,11 @@ export function formulaLength(expr: string): number {
 /** Share of the bladder that is left after the shot, from 0 to 1. A win may overshoot the budget a little. */
 export function energyLeft(level: Level, { energyUsed }: Simulation): number {
   return Math.max(0, 1 - energyUsed / level.energy)
+}
+
+/** The same at time t of the shot. Time is arc length / stream speed, so this is the arc length so far. */
+export function energyLeftAt(level: Level, simulation: Simulation, t: number): number {
+  return energyLeft(level, { ...simulation, energyUsed: Math.min(t * WORLD.streamSpeed, simulation.energyUsed) })
 }
 
 export function countStars(level: Level, simulation: Simulation, expr: string): Stars {

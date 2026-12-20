@@ -2,13 +2,17 @@ import type { CSSProperties } from 'react'
 import liquidUrl from '../assets/ui/energy-liquid.svg'
 import outlineUrl from '../assets/ui/energy-outline.svg'
 import trackUrl from '../assets/ui/energy-track.svg'
-import { energyLeft } from '../engine/scoring.ts'
+import { energyLeftAt } from '../engine/scoring.ts'
 import { useGame } from '../store/game.ts'
 import { COPY } from './copy.ts'
 
-/** Figma: HUD / Bladder energy (2:57486) with its label. Full while aiming, then what the shot left over. */
+/** Where the bubbles rise while the bladder drains, in % of the liquid. */
+const BUBBLES = [8, 23, 41, 58, 74, 90]
+
+/** Figma: HUD / Bladder energy (2:57486) with its label. Full while aiming, drains with the arc length of the stream. */
 export default function EnergyBar() {
-  const left = useGame(({ level, shot, shotDone }) => (shot && shotDone ? energyLeft(level, shot.simulation) : 1))
+  const left = useGame(({ level, shot, shotTime }) => (shot ? energyLeftAt(level, shot.simulation, shotTime) : 1))
+  const draining = useGame(({ shot, shotDone }) => shot !== null && !shotDone)
   const percent = Math.round(left * 100)
 
   return (
@@ -29,6 +33,13 @@ export default function EnergyBar() {
         <img className="energy-track" src={trackUrl} alt="" />
         <div className="energy-clip">
           <img className="energy-liquid" src={liquidUrl} alt="" />
+          {draining && (
+            <div className="energy-bubbles">
+              {BUBBLES.map((x, i) => (
+                <i key={x} style={{ left: `${x}%`, animationDelay: `${-0.17 * i}s` }} />
+              ))}
+            </div>
+          )}
         </div>
         <img className="energy-outline" src={outlineUrl} alt="" />
       </div>

@@ -11,8 +11,6 @@ export const COPY = {
   menuHeader: 'A PISSING CONTEST     /     BUT WITH MATH',
   menuBadge: '01   /   BLADDER ARCADE',
   play: 'Play',
-  levelEditor: 'Level Editor',
-  leaderboard: 'Leaderboard',
   settings: 'Settings',
   speechBubble: 'GOTTA PEE!!!',
   mascotCallout: 'THE GOLDEN THRONE',
@@ -27,6 +25,7 @@ export const COPY = {
   mapMotto: 'Earn stars. Hold it in. Unlock the next toilet.',
   nextUp: 'NEXT UP',
   locked: 'locked',
+  shortestFormula: 'Shortest formula',
   lockedLevel: 'Hold it. Clear the previous level first.',
   gridOn: 'GRID ON',
   gridOff: 'GRID OFF',
@@ -34,7 +33,15 @@ export const COPY = {
   grid: 'Grid',
   gridInfo: 'Lines, axes and numbers on the playfield. Shortcut: G',
   gridBrag: 'Win with it off to earn the EYEBALLED IT badge.',
+  soundOn: 'SOUND ON',
+  soundOff: 'SOUND OFF',
+  sound: 'Sound',
+  soundInfo: 'Splashing, jingles and shame.',
   playfield: 'Playfield',
+  keyboard: 'Math keyboard',
+  keyLeft: 'Cursor left',
+  keyRight: 'Cursor right',
+  keyDelete: 'Delete',
   energy: 'BLADDER PRESSURE',
   world: 'WORLD',
   level: 'LEVEL',
@@ -105,7 +112,10 @@ export function starsText(stars: number): string {
 
 /** "13 chars", counted the same way as for the third star. */
 export function lengthText(expr: string): string {
-  const length = formulaLength(expr)
+  return charsText(formulaLength(expr))
+}
+
+export function charsText(length: number): string {
   return `${length} ${length === 1 ? 'char' : 'chars'}`
 }
 

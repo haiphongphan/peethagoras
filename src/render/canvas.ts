@@ -84,11 +84,14 @@ export function drawChip(ctx: Ctx, text: string, x: number, y: number, backgroun
   drawLabel(ctx, text, x + CHIP_PADDING_X, y + CHIP_PADDING_Y, COLORS.navy)
 }
 
+const PEE_DROP = { fill: COLORS.pee, stroke: COLORS.peeEdge }
+
 /** Teardrop hanging from its tip. */
-export function drawDrop(ctx: Ctx, { x, y }: Point, size: number): void {
+export function drawDrop(ctx: Ctx, { x, y }: Point, size: number, colors: ShapeStyle = PEE_DROP): void {
   ctx.beginPath()
   ctx.moveTo(x, y - size)
   ctx.quadraticCurveTo(x + size, y + size * 0.4, x, y + size)
   ctx.quadraticCurveTo(x - size, y + size * 0.4, x, y - size)
-  paint(ctx, { fill: COLORS.pee, stroke: COLORS.peeEdge, lineWidth: 2 })
+  // A thinner outline on small drops, or they would be all outline.
+  paint(ctx, { ...colors, lineWidth: Math.min(2, size * 0.35) })
 }

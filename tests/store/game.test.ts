@@ -7,7 +7,10 @@ import { useSettings } from '../../src/store/settings.ts'
 const game = () => useGame.getState()
 
 describe('game', () => {
-  beforeEach(() => game().selectLevel('1-5'))
+  beforeEach(() => {
+    game().selectLevel('1-5')
+    game().endIntro()
+  })
 
   it('fires the typed formula', () => {
     game().setExpr('4x/15')
@@ -44,6 +47,7 @@ describe('game', () => {
     expect(saved()).toBeUndefined()
     game().finishShot()
     expect(saved()).toBe(3)
+    expect(useProgress.getState().lengths['1-5']).toBe(5)
   })
 
   it('keeps the formula on a retry', () => {
@@ -86,10 +90,39 @@ describe('game', () => {
     }
   })
 
+  it.each(LEVELS.map(({ id, difficulty }) => [id, difficulty.boss] as const))('%s opens with an intro: %s', (id, boss) => {
+    game().selectLevel(id)
+    expect(game().intro).toBe(boss)
+  })
+
+  it('cannot fire during the boss intro, which does not come back on a retry', () => {
+    game().selectLevel('2-5')
+    game().setExpr('0')
+    game().fire()
+    expect(game().shot).toBeNull()
+    game().endIntro()
+    game().fire()
+    expect(game().shot).not.toBeNull()
+    game().finishShot()
+    game().retry()
+    expect(game().intro).toBe(false)
+  })
+
+  it('ends the shot time at the full length of the stream', () => {
+    game().setExpr('0')
+    game().fire()
+    expect(game().shotTime).toBe(0)
+    game().advanceShot(0.5)
+    expect(game().shotTime).toBe(0.5)
+    game().finishShot()
+    expect(game().shotTime).toBe(game().shot!.simulation.timeline.at(-1))
+  })
+
   it('gives the same result with the grid on and off', () => {
     const play = () =>
       LEVELS.map(({ id, solution }) => {
         game().selectLevel(id)
+        game().endIntro()
         game().setExpr(solution)
         game().fire()
         const { simulation, stars } = game().shot!

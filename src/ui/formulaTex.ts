@@ -1,5 +1,6 @@
 import { create, parseDependencies } from 'mathjs'
 import type { FactoryFunctionMap, FunctionNode, MathNode, SymbolNode } from 'mathjs'
+import { normalizeFormula } from '../engine/parse.ts'
 
 // Parser only: this instance can turn text into LaTeX but cannot evaluate anything.
 const { parse } = create({ parseDependencies } as FactoryFunctionMap)
@@ -22,5 +23,5 @@ function handler(node: MathNode, options: Options): string | undefined {
 
 /** LaTeX for a formula that `compileFunction` already accepted. */
 export function formulaToTex(expr: string): string {
-  return parse(expr).toTex({ handler }).replaceAll('~', '')
+  return parse(normalizeFormula(expr)).toTex({ handler }).replaceAll('~', '')
 }

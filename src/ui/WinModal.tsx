@@ -1,5 +1,6 @@
 import { energyLeft } from '../engine/scoring.ts'
 import { levelAfter } from '../levels/index.ts'
+import { settleTime } from '../render/drawPuddle.ts'
 import { useGame } from '../store/game.ts'
 import type { Shot } from '../store/game.ts'
 import Button from './Button.tsx'
@@ -20,7 +21,7 @@ export default function WinModal() {
  */
 function WinDialog({ shot }: { shot: Shot }) {
   const { level, expr, selectLevel, retry } = useGame()
-  const { dialogRef, leave } = useResultDialog()
+  const { dialogRef, leave } = useResultDialog(settleTime(null))
   const next = levelAfter(level.id)
 
   return (

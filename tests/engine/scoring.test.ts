@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { countStars, energyLeft, formulaLength } from '../../src/engine/scoring.ts'
+import { countStars, energyLeft, energyLeftAt, formulaLength } from '../../src/engine/scoring.ts'
 import type { Simulation } from '../../src/engine/types.ts'
-import { makeLevel } from '../helpers.ts'
+import { LEVELS } from '../../src/levels/index.ts'
+import { makeLevel, shoot } from '../helpers.ts'
 
 const shot = (overrides: Partial<Simulation> = {}): Simulation => ({
   result: 'win',
@@ -34,5 +35,24 @@ describe('countStars (2 stars up to energy 11, short formula up to 3 characters)
   it('asks for every collectible instead of a short formula when there are any', () => {
     expect(countStars(withPaper, shot({ collected: [0] }), '0')).toBe(2)
     expect(countStars(withPaper, shot({ collected: [0, 1] }), '0*x*1*1')).toBe(3)
+  })
+})
+
+describe('energyLeftAt', () => {
+  it.each(LEVELS.map((level) => [level.id, level] as const))('%s: drains with the arc length of the path', (_, level) => {
+    const simulation = shoot(level, level.solution)
+    const { path, timeline } = simulation
+    let length = 0
+    for (let i = 1; i < path.length; i++) {
+      length += Math.hypot(path[i]!.x - path[i - 1]!.x, path[i]!.y - path[i - 1]!.y)
+      if (i % 50 === 0) expect(energyLeftAt(level, simulation, timeline[i]!)).toBeCloseTo(1 - length / level.energy, 9)
+    }
+    expect(energyLeftAt(level, simulation, 0)).toBe(1)
+    expect(energyLeftAt(level, simulation, Infinity)).toBe(energyLeft(level, simulation))
+  })
+
+  it('is empty when the stream runs dry', () => {
+    const level = makeLevel({ energy: 2 })
+    expect(energyLeftAt(level, shoot(level, '0'), 99)).toBe(0)
   })
 })

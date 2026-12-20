@@ -6,10 +6,14 @@ import { LEVELS } from '../levels/index.ts'
 /** Best star count per level id. Levels without a win are missing. */
 export type StarRecord = Readonly<Record<string, Stars>>
 
+/** Length of the shortest winning formula per level id. Wins from before lengths were saved are missing. */
+export type LengthRecord = Readonly<Record<string, number>>
+
 export type WorldStatus = 'cleared' | 'current' | 'locked'
 
 export const PROGRESS_KEY = 'peethagoras.progress'
 export const EYEBALLED_KEY = 'peethagoras.eyeballed'
+export const LENGTHS_KEY = 'peethagoras.lengths'
 
 export const STARS_PER_LEVEL = 3
 
@@ -47,12 +51,14 @@ function readSaved(key: string): unknown {
   }
 }
 
+const isLength = (value: unknown): value is number => Number.isInteger(value) && (value as number) > 0
+
 /** Only valid entries of existing levels count. */
-function readProgress(): StarRecord {
-  const saved = readSaved(PROGRESS_KEY)
+function readRecord<T>(key: string, isValid: (value: unknown) => value is T): Record<string, T> {
+  const saved = readSaved(key)
   if (typeof saved !== 'object' || saved === null) return {}
-  const entries = Object.entries(saved).filter(([id, stars]) => LEVELS.some((level) => level.id === id) && isEarned(stars))
-  return Object.fromEntries(entries) as StarRecord
+  const entries = Object.entries(saved).filter(([id, value]) => LEVELS.some((level) => level.id === id) && isValid(value))
+  return Object.fromEntries(entries) as Record<string, T>
 }
 
 function readEyeballed(): string[] {
@@ -72,14 +78,18 @@ interface ProgressStore {
   stars: StarRecord
   /** Ids of the levels won with the grid off. Cosmetic only. */
   eyeballed: readonly string[]
+  lengths: LengthRecord
   /** Keeps the best result. */
   recordStars: (id: string, stars: Stars) => void
   recordEyeballed: (id: string) => void
+  /** Keeps the shortest winning formula, whatever its stars. */
+  recordLength: (id: string, length: number) => void
 }
 
 export const useProgress = create<ProgressStore>()((set, get) => ({
-  stars: readProgress(),
+  stars: readRecord(PROGRESS_KEY, isEarned),
   eyeballed: readEyeballed(),
+  lengths: readRecord(LENGTHS_KEY, isLength),
   recordStars: (id, earned) => {
     const { stars } = get()
     if (earned <= starsOf(stars, id)) return
@@ -93,5 +103,12 @@ export const useProgress = create<ProgressStore>()((set, get) => ({
     const updated = [...eyeballed, id]
     set({ eyeballed: updated })
     write(EYEBALLED_KEY, updated)
+  },
+  recordLength: (id, length) => {
+    const { lengths } = get()
+    if (length >= (lengths[id] ?? Infinity)) return
+    const updated = { ...lengths, [id]: length }
+    set({ lengths: updated })
+    write(LENGTHS_KEY, updated)
   },
 }))

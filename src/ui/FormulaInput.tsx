@@ -5,9 +5,11 @@ import { useGame } from '../store/game.ts'
 import Button from './Button.tsx'
 import { COPY } from './copy.ts'
 import { formulaToTex } from './formulaTex.ts'
+import MathKeyboard from './MathKeyboard.tsx'
 import PissButton from './PissButton.tsx'
 
-export default function FormulaInput() {
+/** `touch` swaps the system keyboard for the math keyboard. */
+export default function FormulaInput({ touch }: { touch: boolean }) {
   const expr = useGame((state) => state.expr)
   const setExpr = useGame((state) => state.setExpr)
   const fire = useGame((state) => state.fire)
@@ -38,6 +40,7 @@ export default function FormulaInput() {
           <input
             ref={inputRef}
             id="formula"
+            inputMode={touch ? 'none' : undefined}
             value={expr}
             autoComplete="off"
             autoCapitalize="off"
@@ -74,6 +77,7 @@ export default function FormulaInput() {
         </Button>
         <PissButton disabled={error !== null || pissing} />
       </div>
+      {touch && <MathKeyboard inputRef={inputRef} />}
     </form>
   )
 }
