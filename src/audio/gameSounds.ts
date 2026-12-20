@@ -2,7 +2,7 @@ import { pickupTimes } from '../render/playback.ts'
 import { useGame } from '../store/game.ts'
 import type { GameStore } from '../store/game.ts'
 import { useSettings } from '../store/settings.ts'
-import { playSound, setMuted } from './synth.ts'
+import { playSound, setMuted, unlockAudio } from './synth.ts'
 import type { SoundName } from './synth.ts'
 
 type State = Pick<GameStore, 'level' | 'shot' | 'shotDone' | 'shotTime' | 'intro'>
@@ -28,6 +28,7 @@ export function soundsFor(before: State, after: State): SoundName[] {
 /** Call once. The stores then play their own sounds, whatever screen is open. */
 export function connectSounds(): void {
   setMuted(useSettings.getState().muted)
+  for (const type of ['pointerup', 'click', 'keydown']) window.addEventListener(type, unlockAudio, { capture: true })
   useSettings.subscribe(({ muted }) => setMuted(muted))
   useGame.subscribe((after, before) => soundsFor(before, after).forEach(playSound))
 }

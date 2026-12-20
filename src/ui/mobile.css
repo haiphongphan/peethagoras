@@ -27,8 +27,24 @@
   font-size: max(16px, 1em);
 }
 
+/* The keys share the height that is left. */
+.touch .gameplay-footer {
+  align-items: stretch;
+}
+
+.touch .formula {
+  display: grid;
+  grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+}
+
 .touch .math-keyboard {
-  flex: 0 0 100%;
+  align-self: start;
+  height: 100%;
+  max-height: 310px;
+}
+
+.touch .formula-label {
+  display: none;
 }
 
 /* ---------- Portrait ---------- */
@@ -143,6 +159,27 @@
 
   .launch-controls .piss-button {
     flex: 1;
+  }
+
+  /* The playfield gets the full width first, the keys what is left below. Without room for both, it shrinks. */
+  .gameplay.touch {
+    grid-template-rows: auto minmax(0, calc(100vw * 810 / 1280)) minmax(min-content, 1fr);
+  }
+
+  .touch .stage {
+    display: block;
+    padding: 0;
+  }
+
+  .touch .notebook {
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    aspect-ratio: auto;
+  }
+
+  .touch .formula {
+    gap: calc(14 * var(--px));
   }
 
   /* Main menu: the picture moves below the buttons */
@@ -397,10 +434,6 @@
     gap: 4px;
   }
 
-  .touch .formula-label {
-    display: none;
-  }
-
   .touch .formula-field {
     padding: 5px 12px;
     border-radius: 10px;
@@ -462,13 +495,40 @@
     display: none;
   }
 
+  /* The playfield is as wide as its height allows, the keys get the rest. 52 px is the header. */
+  .gameplay.touch {
+    grid-template-columns: minmax(0, calc((100dvh - 52px) * 1280 / 810)) minmax(290px, 1fr);
+  }
+
+  .touch .stage {
+    display: block;
+    padding: 0;
+  }
+
+  .touch .notebook {
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    aspect-ratio: auto;
+  }
+
+  .touch .gameplay-footer {
+    padding: 6px 8px;
+  }
+
+  .touch .formula {
+    gap: 6px;
+  }
+
   .touch .math-keyboard {
     gap: 4px;
   }
 
   .touch .math-keyboard button {
-    height: 34px;
     border-radius: 7px;
+  }
+
+  .touch .math-keyboard .word-key {
     font-size: 13px;
   }
 

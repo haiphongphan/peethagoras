@@ -802,26 +802,37 @@ button:disabled {
 .math-keyboard {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-auto-rows: minmax(30px, 1fr);
   gap: 5px;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
 .math-keyboard button {
+  display: grid;
+  place-items: center;
   min-width: 0;
-  height: 40px;
   padding: 0;
   border: 2px solid var(--navy);
   border-radius: 9px;
   background: var(--mint);
   color: var(--navy);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.math-keyboard .word-key {
   font-size: 14px;
   letter-spacing: -0.04em;
 }
 
 .math-keyboard .main-key {
   background: var(--cream);
-  font-size: 18px;
+}
+
+.math-keyboard svg {
+  width: 30px;
+  max-width: 84%;
 }
 
 .math-keyboard button:active {

@@ -5,6 +5,16 @@ import { COPY } from './copy.ts'
 import { deleteKey, insertKey } from './formulaKeys.ts'
 import type { Edit } from './formulaKeys.ts'
 
+/** Drawn, because the ⌫ character is tiny in most phone fonts. */
+function DeleteIcon() {
+  return (
+    <svg viewBox="0 0 32 24" fill="none" stroke="var(--navy)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M11 3H27C28.7 3 30 4.3 30 6V18C30 19.7 28.7 21 27 21H11L2 12Z" />
+      <path d="M15.5 8.5L22.5 15.5M22.5 8.5L15.5 15.5" />
+    </svg>
+  )
+}
+
 type Action = 'delete' | 'left' | 'right'
 /** Label and typed text */
 type Key = readonly [label: string, text: string] | { action: Action; label: string; name: string }
@@ -74,12 +84,12 @@ export default function MathKeyboard({ inputRef }: { inputRef: RefObject<HTMLInp
             key={name}
             type="button"
             aria-label={name}
-            className={/^[\dx]$/.test(label) ? 'main-key' : undefined}
+            className={/^[\dx]$/.test(label) ? 'main-key' : /^[a-z⌊]{2,}/.test(label) ? 'word-key' : undefined}
             // Keeps the focus and the cursor in the input.
             onPointerDown={(event) => event.preventDefault()}
             onClick={() => press(key)}
           >
-            {label}
+            {name === COPY.keyDelete ? <DeleteIcon /> : label}
           </button>
         )
       })}
