@@ -48,7 +48,7 @@ export default function MainMenuScreen() {
             <Button variant="secondary" disabled>
               {COPY.leaderboard}
             </Button>
-            <Button variant="secondary" className="settings-button" disabled>
+            <Button variant="secondary" className="settings-button" onClick={() => showScreen('settings')}>
               {COPY.settings}
             </Button>
           </nav>

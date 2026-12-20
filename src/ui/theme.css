@@ -257,10 +257,15 @@ button:disabled {
 /* Figma: 02 / World map (2:7) */
 .world-map {
   --art-height: 836;
+}
+
+.world-map,
+.settings {
   grid-template-rows: calc(150 * var(--px)) minmax(0, 1fr) calc(94 * var(--px));
 }
 
-.world-map .screen-bar {
+.world-map .screen-bar,
+.settings .screen-bar {
   padding: 0 calc(72 * var(--px));
   font-size: calc(19 * var(--px));
 }
@@ -378,7 +383,8 @@ button:disabled {
   flex-direction: column;
   gap: calc(16 * var(--px));
   width: calc(415 * var(--px));
-  height: calc(253 * var(--px));
+  /* 20 more than in Figma, for the tier on the level nodes */
+  height: calc(273 * var(--px));
   padding: calc(16 * var(--px)) calc(19 * var(--px));
   border: calc(2.5 * var(--px)) solid var(--navy);
   border-radius: calc(21 * var(--px));
@@ -457,7 +463,7 @@ button:disabled {
   justify-content: center;
   gap: calc(6 * var(--px));
   width: calc(67 * var(--px));
-  height: calc(77 * var(--px));
+  height: calc(97 * var(--px));
   padding: 0;
   border: calc(2.5 * var(--px)) solid #ddcfb7;
   border-radius: calc(12 * var(--px));
@@ -483,6 +489,19 @@ button:disabled {
   opacity: 0.45;
 }
 
+.level-tier {
+  font-size: calc(12 * var(--px));
+  text-transform: uppercase;
+}
+
+/* In the middle, because the corner touches the eye badge of the node before it. */
+.boss-badge {
+  position: absolute;
+  top: calc(-16 * var(--px));
+  left: calc(50% - 14 * var(--px));
+  width: calc(28 * var(--px));
+}
+
 .eyeballed-badge {
   position: absolute;
   top: calc(-12 * var(--px));
@@ -496,6 +515,31 @@ button:disabled {
 
 .star-rating img {
   width: calc(17.28 * var(--px));
+}
+
+/* Not in Figma */
+.settings-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(48 * var(--px));
+  width: calc(900 * var(--px));
+  padding: calc(36 * var(--px)) calc(44 * var(--px));
+  border: calc(2.5 * var(--px)) solid var(--navy);
+  border-radius: calc(21 * var(--px));
+  background: var(--cream);
+  line-height: normal;
+}
+
+.settings-panel h2 {
+  margin: 0 0 calc(6 * var(--px));
+  font: 600 calc(37 * var(--px)) / normal var(--font-title);
+}
+
+.settings-panel p {
+  margin: calc(6 * var(--px)) 0 0;
+  color: var(--slate);
+  font-size: calc(17 * var(--px));
 }
 
 /* Figma: 03 / Gameplay (2:15) */

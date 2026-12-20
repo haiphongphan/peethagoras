@@ -3,7 +3,7 @@ import { levelAfter } from '../levels/index.ts'
 import { useGame } from '../store/game.ts'
 import type { Shot } from '../store/game.ts'
 import Button from './Button.tsx'
-import { COPY, lengthText } from './copy.ts'
+import { COPY, lengthText, resultLabel } from './copy.ts'
 import ResultModal from './ResultModal.tsx'
 import { showScreen } from './screen.ts'
 import { useResultDialog } from './useResultDialog.ts'
@@ -26,7 +26,7 @@ function WinDialog({ shot }: { shot: Shot }) {
   return (
     <ResultModal result="won" level={level} badge={COPY.winBadge} dialogRef={dialogRef} onCancel={() => leave(retry)}>
       <div className="result-labels">
-        <p className="result-label">{`LEVEL ${level.id}   /   ${COPY.success}`}</p>
+        <p className="result-label">{resultLabel(level, COPY.success)}</p>
         {shot.eyeballed && <p className="result-label eyeballed">{COPY.eyeballed}</p>}
       </div>
       <div className="win-headline">

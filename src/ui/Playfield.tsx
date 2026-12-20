@@ -9,6 +9,7 @@ import type { Sprites } from '../render/sprites.ts'
 import { useGame } from '../store/game.ts'
 import type { Shot } from '../store/game.ts'
 import { useSettings } from '../store/settings.ts'
+import { COPY } from './copy.ts'
 
 /** Turns the stores into what `drawFrame` needs. Wall-clock time is used for the replay only, never for game logic. */
 function createSceneReader(): (now: number) => Scene {
@@ -76,5 +77,5 @@ export default function Playfield() {
     return () => cancelAnimationFrame(frame)
   }, [])
 
-  return <canvas ref={canvasRef} className="playfield" role="img" aria-label="Playfield" />
+  return <canvas ref={canvasRef} className="playfield" role="img" aria-label={COPY.playfield} />
 }

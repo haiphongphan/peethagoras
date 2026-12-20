@@ -1,8 +1,9 @@
 import { formulaLength } from '../engine/scoring.ts'
 import type { Difficulty, Level, LoseReason, Simulation } from '../engine/types.ts'
+import { STARS_PER_LEVEL } from '../store/progress.ts'
 import type { WorldStatus } from '../store/progress.ts'
 
-/** Player-facing English copy. Source: docs/ART_DIRECTION.md > Copy glossary. */
+/** Player-facing English copy. Source: docs/ART_DIRECTION.md > Copy glossary. A test compares the two. */
 export const COPY = {
   gameName: 'Peethagoras',
   tagline: 'Math, but make it piss.',
@@ -25,13 +26,20 @@ export const COPY = {
   routeLabel: '✦  THE PEE TRAIL',
   mapMotto: 'Earn stars. Hold it in. Unlock the next toilet.',
   nextUp: 'NEXT UP',
+  locked: 'locked',
   lockedLevel: 'Hold it. Clear the previous level first.',
   gridOn: 'GRID ON',
   gridOff: 'GRID OFF',
   gridTooltip: 'Real ones eyeball it.',
+  grid: 'Grid',
+  gridInfo: 'Lines, axes and numbers on the playfield. Shortcut: G',
+  gridBrag: 'Win with it off to earn the EYEBALLED IT badge.',
+  playfield: 'Playfield',
   energy: 'BLADDER PRESSURE',
   world: 'WORLD',
+  level: 'LEVEL',
   boss: 'BOSS',
+  bossInfo: 'BOSS: hold it in',
   inputLabel: '01   /   WRITE YOUR PEE FUNCTION',
   preview: 'PREVIEW',
   clear: 'Clear',
@@ -83,6 +91,16 @@ export function contentText(levels: readonly Level[], noun: 'PUZZLES' | 'LEVELS'
 /** Rank and tier as on the Figma maps: "#7 EASY", "#10 MEDIUM BOSS". */
 export function tierText({ rank, tier, boss }: Difficulty): string {
   return `#${rank} ${tier.toUpperCase()}${boss ? ` ${COPY.boss}` : ''}`
+}
+
+/** Label on the result modals: "LEVEL 2-2   /   SUCCESS". */
+export function resultLabel({ id }: Level, outcome: string): string {
+  return `${COPY.level} ${id}   /   ${outcome}`
+}
+
+/** For screen readers: "2 of 3 stars". */
+export function starsText(stars: number): string {
+  return `${stars} of ${STARS_PER_LEVEL} stars`
 }
 
 /** "13 chars", counted the same way as for the third star. */

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { Simulation } from '../engine/types.ts'
 import { useGame } from '../store/game.ts'
 import Button from './Button.tsx'
-import { COPY, loseBadge, loseHeading, loseText } from './copy.ts'
+import { COPY, loseBadge, loseHeading, loseText, resultLabel } from './copy.ts'
 import { hintText } from './hints.ts'
 import ResultModal from './ResultModal.tsx'
 import { showScreen } from './screen.ts'
@@ -28,7 +28,7 @@ function LoseDialog({ simulation }: { simulation: Simulation }) {
       dialogRef={dialogRef}
       onCancel={() => leave(retry)}
     >
-      <p className="result-label">{`LEVEL ${level.id}   /   ${COPY.tryAgain}`}</p>
+      <p className="result-label">{resultLabel(level, COPY.tryAgain)}</p>
       <h1 id="result-title" className="loss-headline">
         {COPY.loseTitle}
       </h1>
