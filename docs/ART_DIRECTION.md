@@ -92,7 +92,10 @@ Every text in `src/ui/copy.ts` must be in the tables below, word for word (a tes
 | Speech bubble (menu) | GOTTA PEE!!! |
 | Menu header | A PISSING CONTEST / BUT WITH MATH |
 | Menu badge | 01 / BLADDER ARCADE |
-| Menu buttons | Play · Settings |
+| Menu buttons | Play · How to play? · Settings |
+| How to play, steps | Write a function · Type f(x) and press PISS! The pee follows the graph: x is how far, y is how high. · Start at zero · The pee starts at the dude, where x and y are 0. So f(0) must be 0. · Hit the bowl · Keep the pee off the obstacles and the floor, and inside the map. · Mind your bladder · Longer curves use more pee. Once BLADDER PRESSURE is empty, you run dry. · Earn stars · 1 star: hit the bowl. 2 stars: also use little pee. 3 stars: also grab all the toilet paper, or keep the formula short if there is none. |
+| How to play, example graphs | Shapes to try · Line · Arc · Wave |
+| How to play, formula syntax | What you can type · Math · Functions · Constants · Decimals · If ? then : else |
 | Menu picture label | THE GOLDEN THRONE |
 | Menu footer | ✦ AIM WITH ALGEBRA, NOT WITH HOPE |
 | Back buttons | ‹ Menu · ‹ Map |
