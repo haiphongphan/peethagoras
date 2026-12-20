@@ -7,7 +7,7 @@ interface Audio {
   noise: AudioBuffer
 }
 
-const VOLUME = 0.5
+const VOLUME = 0.9
 const NOISE_SECONDS = 2
 /** Below this, a volume counts as silent. Exponential ramps cannot reach 0. */
 const SILENCE = 0.001
@@ -16,13 +16,29 @@ let audio: Audio | null = null
 let muted = false
 let stream: { source: AudioBufferSourceNode; gain: GainNode } | null = null
 
-/** Created with the first sound, because browsers only allow audio after the player has clicked something. */
+/** Safari only. Not in the TypeScript DOM types yet. */
+type AudioSessionNavigator = Navigator & { audioSession?: { type: string } }
+
+/**
+ * iPhones silence Web Audio while the ring switch is off, unless the page says that it plays media.
+ * That also pauses music from other apps, so a muted game does not ask for it.
+ */
+function claimSpeaker(): void {
+  const { audioSession } = navigator as AudioSessionNavigator
+  if (audioSession) audioSession.type = muted ? 'ambient' : 'playback'
+}
+
 function getAudio(): Audio | null {
   if (audio || typeof AudioContext === 'undefined') return audio
+  claimSpeaker()
   const context = new AudioContext()
   const master = context.createGain()
   master.gain.value = muted ? 0 : VOLUME
-  master.connect(context.destination)
+  // Keeps sounds that overlap from crackling.
+  const limiter = context.createDynamicsCompressor()
+  limiter.threshold.value = -8
+  limiter.ratio.value = 20
+  master.connect(limiter).connect(context.destination)
   const noise = context.createBuffer(1, NOISE_SECONDS * context.sampleRate, context.sampleRate)
   const samples = noise.getChannelData(0)
   for (let i = 0; i < samples.length; i++) samples[i] = 2 * Math.random() - 1
@@ -30,8 +46,19 @@ function getAudio(): Audio | null {
   return audio
 }
 
+/**
+ * Call on every click, tap and key press: browsers only allow audio from there.
+ * Phones also suspend it again when the player has been in another app.
+ */
+export function unlockAudio(): void {
+  if (muted) return
+  const ready = getAudio()
+  if (ready && ready.context.state !== 'running') void ready.context.resume()
+}
+
 export function setMuted(value: boolean): void {
   muted = value
+  if (audio) claimSpeaker()
   audio?.master.gain.setTargetAtTime(muted ? 0 : VOLUME, audio.context.currentTime, 0.02)
 }
 
@@ -77,7 +104,7 @@ function startStream(audio: Audio): void {
   wobble.connect(depth).connect(filter.frequency)
   const gain = context.createGain()
   gain.gain.setValueAtTime(0, context.currentTime)
-  gain.gain.linearRampToValueAtTime(0.28, context.currentTime + 0.08)
+  gain.gain.linearRampToValueAtTime(0.55, context.currentTime + 0.08)
   source.connect(filter).connect(gain).connect(master)
   source.onended = () => wobble.stop()
   source.start()
@@ -120,11 +147,12 @@ const SOUNDS: Record<SoundName, (audio: Audio) => void> = {
   // Sad trombone
   lose: (audio) =>
     [311, 294, 277, 262].forEach((from, i) =>
-      tone(audio, 'sawtooth', { from, to: from * 0.97, start: 0.2 + 0.24 * i, length: i === 3 ? 0.7 : 0.22, volume: 0.16 }),
+      tone(audio, 'sawtooth', { from, to: from * 0.97, start: 0.2 + 0.24 * i, length: i === 3 ? 0.7 : 0.22, volume: 0.28 }),
     ),
+  // Not lower: phone speakers cannot play it.
   boss: (audio) =>
-    [98, 98, 73].forEach((from, i) =>
-      tone(audio, 'square', { from, start: 0.28 * i, length: i === 2 ? 0.9 : 0.24, volume: 0.22 }),
+    [196, 196, 147].forEach((from, i) =>
+      tone(audio, 'square', { from, start: 0.28 * i, length: i === 2 ? 0.9 : 0.24, volume: 0.3 }),
     ),
 }
 
