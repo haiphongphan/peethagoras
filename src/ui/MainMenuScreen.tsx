@@ -9,10 +9,7 @@ import Button from './Button.tsx'
 import { contentText, COPY } from './copy.ts'
 import { showScreen } from './screen.ts'
 
-/**
- * Figma: 01 / Main menu (2:2).
- * The disabled buttons have no screen yet.
- */
+/** Figma: 01 / Main menu (2:2), without the Level Editor and Leaderboard buttons. */
 export default function MainMenuScreen() {
   return (
     <main className="screen main-menu">
@@ -41,12 +38,6 @@ export default function MainMenuScreen() {
                 <path d="M3 3L21 13L3 23Z" strokeWidth="4" strokeLinejoin="round" />
               </svg>
               {COPY.play}
-            </Button>
-            <Button variant="secondary" disabled>
-              {COPY.levelEditor}
-            </Button>
-            <Button variant="secondary" disabled>
-              {COPY.leaderboard}
             </Button>
             <Button variant="secondary" className="settings-button" onClick={() => showScreen('settings')}>
               {COPY.settings}

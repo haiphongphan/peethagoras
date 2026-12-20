@@ -1,0 +1,530 @@
+/*
+ * Layouts for phones and tablets. None of them are in Figma.
+ * Every screen keeps its design pixels and only changes how big one is (--px) and what stands where.
+ */
+
+.settings .paper-stage {
+  gap: calc(24 * var(--px));
+}
+
+/* Long content must not make the footer wider than the screen. */
+.gameplay-footer,
+.formula-editor {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The math keyboard needs the place of the system keyboard, so the footer grows with it. */
+.gameplay.touch {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.touch .formula {
+  flex-wrap: wrap;
+}
+
+.touch .formula-field input {
+  /* iOS zooms into inputs with smaller text. */
+  font-size: max(16px, 1em);
+}
+
+.touch .math-keyboard {
+  flex: 0 0 100%;
+}
+
+/* ---------- Portrait ---------- */
+@media (max-aspect-ratio: 1/1) {
+  .screen,
+  .result-modal {
+    --px: calc(100vw / 800);
+  }
+
+  .screen-bar {
+    font-size: calc(22 * var(--px));
+  }
+
+  /* Gameplay */
+  .gameplay,
+  .gameplay.touch {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .gameplay-header {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    gap: calc(16 * var(--px));
+    padding: calc(16 * var(--px)) calc(20 * var(--px));
+  }
+
+  .level-identity {
+    display: contents;
+  }
+
+  .level-title p {
+    display: none;
+  }
+
+  .level-title h1 {
+    font-size: calc(32 * var(--px));
+    line-height: 1.1;
+    white-space: normal;
+  }
+
+  .level-identity .back-button {
+    height: calc(76 * var(--px));
+  }
+
+  .tier-chip {
+    position: absolute;
+    top: calc(32 * var(--px));
+    right: calc(20 * var(--px));
+    font-size: calc(20 * var(--px));
+  }
+
+  .level-title {
+    /* Room for "#10 MEDIUM BOSS" */
+    padding-right: calc(235 * var(--px));
+  }
+
+  .level-status {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: calc(12 * var(--px));
+  }
+
+  .level-status .grid-toggle {
+    height: calc(80 * var(--px));
+    min-width: calc(80 * var(--px));
+    justify-content: center;
+  }
+
+  .level-status .grid-toggle > span {
+    display: none;
+  }
+
+  .level-status .grid-toggle-icon {
+    width: calc(38 * var(--px));
+  }
+
+  .stage {
+    display: grid;
+    align-content: center;
+    padding: calc(12 * var(--px));
+  }
+
+  /* The shape of a map without its header band */
+  .notebook {
+    height: auto;
+    max-height: 100%;
+    margin-inline: auto;
+    aspect-ratio: 1280 / 810;
+  }
+
+  .gameplay-footer {
+    padding: calc(16 * var(--px)) calc(20 * var(--px)) calc(20 * var(--px) + env(safe-area-inset-bottom));
+  }
+
+  .formula {
+    flex-wrap: wrap;
+    gap: calc(16 * var(--px));
+  }
+
+  .formula-editor {
+    flex: 0 0 100%;
+  }
+
+  .formula-error {
+    font-size: calc(24 * var(--px));
+    white-space: normal;
+  }
+
+  .launch-controls {
+    width: 100%;
+  }
+
+  .launch-controls .piss-button {
+    flex: 1;
+  }
+
+  /* Main menu: the picture moves below the buttons */
+  .main-menu {
+    --art-height: 1447;
+    --px: min(100vw / 800, 100dvh / 1610);
+    grid-template-rows: calc(90 * var(--px)) minmax(0, 1fr) 0;
+  }
+
+  .main-menu .screen-bar {
+    padding: 0 calc(30 * var(--px));
+  }
+
+  .main-menu .screen-bar > :not(.brand-lockup),
+  .main-menu footer,
+  .settings .screen-bar > .mint,
+  .settings footer > span:not(.menu-motto) {
+    display: none;
+  }
+
+  .main-menu .stage-art {
+    width: calc(800 * var(--px));
+  }
+
+  .main-menu .stage-art > * {
+    margin-left: calc(-75 * var(--px));
+  }
+
+  .menu-actions {
+    width: calc(730 * var(--px));
+  }
+
+  .menu-actions .button {
+    height: calc(96 * var(--px));
+  }
+
+  .menu-actions .play-button {
+    height: calc(110 * var(--px));
+    font-size: calc(40 * var(--px));
+  }
+
+  .main-menu .sticker-field,
+  .main-menu .menu-illustration,
+  .main-menu .mascot-callout,
+  .main-menu .speech-bubble {
+    margin-top: calc(722 * var(--px));
+    margin-left: calc(-1047 * var(--px));
+  }
+
+  .main-menu .speech-bubble {
+    margin-left: calc(-850 * var(--px));
+  }
+
+  /* World map: a list of the worlds */
+  .world-map,
+  .settings {
+    --px: calc(100vw / 475);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .world-map .screen-bar,
+  .settings .screen-bar {
+    padding: calc(12 * var(--px)) calc(18 * var(--px));
+    font-size: calc(15 * var(--px));
+  }
+
+  .settings .menu-motto {
+    font-size: calc(15 * var(--px));
+  }
+
+  .map-header {
+    gap: calc(14 * var(--px));
+  }
+
+  .map-header .back-button {
+    width: calc(96 * var(--px));
+    height: calc(54 * var(--px));
+    font-size: calc(22 * var(--px));
+  }
+
+  .map-title p {
+    font-size: calc(10 * var(--px));
+  }
+
+  .map-title h1 {
+    font-size: calc(32 * var(--px));
+  }
+
+  .campaign-stars {
+    gap: calc(6 * var(--px));
+    font-size: calc(14 * var(--px));
+  }
+
+  .campaign-stars img {
+    width: calc(26 * var(--px));
+  }
+
+  .world-map footer > :not(.next-up) {
+    display: none;
+  }
+
+  .settings-panel {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(18 * var(--px));
+    width: calc(439 * var(--px));
+    padding: calc(22 * var(--px));
+  }
+
+  .settings-panel .grid-toggle {
+    height: calc(58 * var(--px));
+  }
+
+  /* Result modals: the picture on top, smaller */
+  .modal-context {
+    display: none;
+  }
+
+  .modal-dialog {
+    top: 50%;
+    left: 50%;
+    flex-direction: column;
+    align-items: stretch;
+    width: calc(760 * var(--px));
+    height: auto;
+    translate: -50% -50%;
+  }
+
+  .mascot-vignette {
+    width: 100%;
+    height: calc(560 * var(--px));
+  }
+
+  .vignette-decorations {
+    object-fit: contain;
+  }
+
+  .vignette-mascot {
+    top: calc(70 * var(--px));
+    left: calc(147 * var(--px));
+  }
+
+  .run-result-badge {
+    font-size: calc(22 * var(--px));
+  }
+
+  .result-and-actions,
+  .result-actions,
+  .collision-reason,
+  .result-and-actions .lose-comment {
+    width: 100%;
+  }
+
+  .result-label,
+  .collision-reason {
+    font-size: calc(22 * var(--px));
+  }
+
+  .collision-reason {
+    height: auto;
+    white-space: normal;
+  }
+
+  .score-stats {
+    width: 100%;
+  }
+
+  .score-stats div {
+    flex: 1;
+    height: auto;
+  }
+
+  .score-stats dt {
+    font-size: calc(22 * var(--px));
+  }
+
+  .result-actions {
+    flex-wrap: wrap;
+  }
+
+  .result-actions .button {
+    flex: 1;
+    height: calc(92 * var(--px));
+    font-size: calc(32 * var(--px));
+  }
+
+  .result-actions .button-primary {
+    flex: 0 0 100%;
+  }
+}
+
+/* ---------- The world map as a list, on portrait screens and phones ---------- */
+@media (max-aspect-ratio: 1/1), (max-height: 500px) {
+  .world-map .paper-stage {
+    place-content: start center;
+    overflow-y: auto;
+  }
+
+  .world-map .stage-art {
+    width: auto;
+    height: auto;
+    padding: calc(24 * var(--px)) 0;
+  }
+
+  .world-map .stage-art > :not(.world-cards) {
+    display: none;
+  }
+
+  .world-map .world-cards {
+    position: static;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(24 * var(--px));
+  }
+}
+
+/* ---------- Touch screens in landscape: playfield on the left, formula and keys on the right ---------- */
+@media (min-aspect-ratio: 1/1) {
+  .gameplay.touch {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(330px, 38%);
+  }
+
+  .touch .gameplay-header {
+    grid-column: 1 / -1;
+    padding-block: calc(18 * var(--px));
+  }
+
+  .touch .stage {
+    display: grid;
+    align-content: center;
+    padding: 8px;
+  }
+
+  .touch .notebook {
+    height: auto;
+    max-height: 100%;
+    margin-inline: auto;
+    aspect-ratio: 1280 / 810;
+  }
+
+  .touch .gameplay-footer {
+    padding: 8px 10px;
+    overflow-y: auto;
+  }
+
+  .touch .formula {
+    gap: 8px;
+  }
+
+  .touch .formula-editor {
+    flex: 0 0 100%;
+    gap: 4px;
+  }
+
+  .touch .formula-label {
+    display: none;
+  }
+
+  .touch .formula-field {
+    padding: 5px 12px;
+    border-radius: 10px;
+    font-size: 18px;
+  }
+
+  .touch .formula-feedback {
+    height: 24px;
+  }
+
+  .touch .formula-error,
+  .touch .formula-preview-label {
+    font-size: 11px;
+    white-space: normal;
+  }
+
+  .touch .formula-feedback .katex {
+    font-size: 16px;
+  }
+
+  .touch .launch-controls {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .touch .launch-controls .button {
+    flex: 1;
+    height: 38px;
+    border-width: 2px;
+    border-radius: 10px;
+    box-shadow: 0 3px 0 var(--navy);
+    font-size: 18px;
+  }
+
+  .touch .launch-controls .piss-button {
+    flex: 2;
+  }
+}
+
+/* ---------- Phones in landscape ---------- */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .touch .gameplay-header {
+    --px: calc(100vw / 1640);
+    gap: calc(16 * var(--px));
+    padding: 6px 12px;
+  }
+
+  .touch .level-identity,
+  .touch .level-status {
+    gap: calc(16 * var(--px));
+  }
+
+  .touch .level-title h1 {
+    font-size: calc(36 * var(--px));
+  }
+
+  .touch .level-title p,
+  .touch .level-status .grid-toggle > span {
+    display: none;
+  }
+
+  .touch .math-keyboard {
+    gap: 4px;
+  }
+
+  .touch .math-keyboard button {
+    height: 34px;
+    border-radius: 7px;
+    font-size: 13px;
+  }
+
+  .main-menu {
+    --px: min(100dvh / 870, 100vw / 1840);
+    grid-template-rows: 0 minmax(0, 1fr) 0;
+  }
+
+  .main-menu .screen-bar,
+  .settings footer {
+    display: none;
+  }
+
+  .main-menu .paper-stage {
+    grid-row: 2;
+  }
+
+  .world-map,
+  .settings {
+    --px: calc(100vw / 930);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .world-map .screen-bar,
+  .settings .screen-bar {
+    padding: 6px 16px;
+  }
+
+  .map-header .back-button {
+    height: 44px;
+  }
+
+  .map-title p,
+  .world-map footer {
+    display: none;
+  }
+
+  .map-title h1 {
+    font-size: 24px;
+  }
+
+  .settings .paper-stage {
+    overflow-y: auto;
+  }
+
+  .settings-panel {
+    width: calc(860 * var(--px));
+    padding: calc(16 * var(--px)) calc(28 * var(--px));
+  }
+
+  /* The dialog fills the screen. */
+  .result-modal {
+    --px: min(100dvh / 700, 100vw / 1250);
+  }
+
+  .modal-context {
+    display: none;
+  }
+}

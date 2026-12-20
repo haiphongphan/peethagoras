@@ -1,4 +1,5 @@
 import paperUrl from '../assets/sprites/collectible-toilet-paper.svg'
+import flyUrl from '../assets/sprites/deco-fly.svg'
 import puddleUrl from '../assets/sprites/deco-pee-puddle.svg'
 import stoolUrl from '../assets/sprites/deco-plastic-stool.svg'
 import mascotUrl from '../assets/sprites/mascot-peeing-censored.svg'
@@ -9,7 +10,7 @@ import toiletUrl from '../assets/sprites/target-toilet.svg'
 import urinalUrl from '../assets/sprites/target-urinal.svg'
 import type { TargetType } from '../engine/types.ts'
 
-export type SpriteName = TargetType | 'mascot' | 'stool' | 'puddle' | 'paper'
+export type SpriteName = TargetType | 'mascot' | 'stool' | 'puddle' | 'paper' | 'fly'
 
 export type Sprites = Record<SpriteName, CanvasImageSource>
 
@@ -19,6 +20,7 @@ export const SPRITES: Record<SpriteName, { url: string; w: number; h: number }> 
   stool: { url: stoolUrl, w: 120, h: 80 },
   puddle: { url: puddleUrl, w: 200, h: 30 },
   paper: { url: paperUrl, w: 70, h: 69 },
+  fly: { url: flyUrl, w: 34, h: 26 },
   urinal: { url: urinalUrl, w: 160, h: 200 },
   toilet: { url: toiletUrl, w: 180, h: 160 },
   bucket: { url: bucketUrl, w: 142, h: 79 },

@@ -31,10 +31,18 @@ describe('settings', () => {
   it('saves the choice and restores it on the next visit', async () => {
     const { storage, data } = memoryStorage()
     ;(await load(storage)).getState().toggleGrid()
-    expect(JSON.parse(data.get(KEY)!)).toEqual({ gridOn: false })
+    expect(JSON.parse(data.get(KEY)!)).toEqual({ gridOn: false, muted: false })
 
     vi.resetModules()
     expect((await load(storage)).getState().gridOn).toBe(false)
+  })
+
+  it('saves the sound choice next to the grid', async () => {
+    const { storage, data } = memoryStorage('{"gridOn":false}')
+    const settings = await load(storage)
+    expect(settings.getState()).toMatchObject({ gridOn: false, muted: false })
+    settings.getState().toggleMuted()
+    expect(JSON.parse(data.get(KEY)!)).toEqual({ gridOn: false, muted: true })
   })
 
   it.each(['not json', 'null', '[]', '{"gridOn":"no"}'])('ignores saved garbage: %s', async (saved) => {

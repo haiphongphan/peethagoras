@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Simulation } from '../engine/types.ts'
+import { createPuddle, settleTime } from '../render/drawPuddle.ts'
 import { useGame } from '../store/game.ts'
 import Button from './Button.tsx'
 import { COPY, loseBadge, loseHeading, loseText, resultLabel } from './copy.ts'
@@ -16,7 +17,7 @@ export default function LoseModal() {
 /** Figma: 05 / Lose modal (2:22), plus the map button. Hint swaps the comment for the hint of the level. */
 function LoseDialog({ simulation }: { simulation: Simulation }) {
   const { level, retry } = useGame()
-  const { dialogRef, leave } = useResultDialog()
+  const { dialogRef, leave } = useResultDialog(settleTime(createPuddle(level, simulation)))
   const [hintShown, setHintShown] = useState(false)
   const reason = simulation.reason!
 

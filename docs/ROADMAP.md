@@ -36,6 +36,4 @@ Each milestone ends with: `npm run build && npm run test` green, plus a short su
 - Mobile layout + on-screen math keyboard (x, ^, sin, cos, abs, π, ?: )
 
 ## M5 — Extras (optional)
-- Level editor that exports JSON and auto-verifies a solution
 - Share replay link: level id + formula encoded in the URL
-- Leaderboard (shortest formula / least energy) with a small backend

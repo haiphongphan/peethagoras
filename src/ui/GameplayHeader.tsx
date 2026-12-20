@@ -3,8 +3,8 @@ import Button from './Button.tsx'
 import { COPY, WORLD_NAMES } from './copy.ts'
 import EnergyBar from './EnergyBar.tsx'
 import GridToggle from './GridToggle.tsx'
-import LevelSwitcher from './LevelSwitcher.tsx'
 import { showScreen } from './screen.ts'
+import SoundToggle from './SoundToggle.tsx'
 import StarSlots from './StarSlots.tsx'
 import TierChip from './TierChip.tsx'
 
@@ -21,7 +21,10 @@ export default function GameplayHeader() {
         <Button variant="secondary" className="back-button" onClick={() => showScreen('map')}>
           {COPY.backToMap}
         </Button>
-        <LevelSwitcher />
+        {/* Figma: Stage number (2:57540). The title next to it says the same. */}
+        <span className="stage-number" aria-hidden="true">
+          {id}
+        </span>
         <div className="level-title">
           <p>{`${WORLD_NAMES[world]}  /  ${COPY.world} ${String(world).padStart(2, '0')}`}</p>
           <h1>
@@ -33,6 +36,7 @@ export default function GameplayHeader() {
         <EnergyBar />
         <StarSlots />
         <GridToggle />
+        <SoundToggle />
         <TierChip />
       </div>
     </header>

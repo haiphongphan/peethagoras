@@ -69,6 +69,17 @@ describe('saved progress', () => {
     expect([...(await load(storage)).getState().eyeballed].sort()).toEqual(['1-1', '1-2'])
   })
 
+  it('keeps the shortest winning formula', async () => {
+    const storage = memoryStorage()
+    const { recordLength } = (await load(storage)).getState()
+    for (const length of [9, 4, 12]) recordLength('1-1', length)
+    expect((await load(storage)).getState().lengths).toEqual({ '1-1': 4 })
+  })
+
+  it.each(['not json', 'null', '[3]', '{"1-1":0,"1-2":"3","1-3":2.5,"9-9":3}'])('ignores saved length garbage: %s', async (saved) => {
+    expect((await load({ getItem: () => saved })).getState().lengths).toEqual({})
+  })
+
   it.each(['not json', '{}', '[3, "9-9", null]'])('ignores saved badge garbage: %s', async (saved) => {
     expect((await load({ getItem: () => saved })).getState().eyeballed).toEqual([])
   })

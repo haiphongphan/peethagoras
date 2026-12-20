@@ -3,6 +3,7 @@ import Button from './Button.tsx'
 import { contentText, COPY } from './copy.ts'
 import GridToggle from './GridToggle.tsx'
 import { showScreen } from './screen.ts'
+import SoundToggle from './SoundToggle.tsx'
 
 /** Not in Figma. Built from the bars and the paper of the other screens. */
 export default function SettingsScreen() {
@@ -28,6 +29,13 @@ export default function SettingsScreen() {
             <p>{COPY.gridBrag}</p>
           </div>
           <GridToggle />
+        </section>
+        <section className="settings-panel">
+          <div>
+            <h2>{COPY.sound}</h2>
+            <p>{COPY.soundInfo}</p>
+          </div>
+          <SoundToggle />
         </section>
       </div>
       <footer className="screen-bar">

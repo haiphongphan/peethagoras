@@ -19,7 +19,15 @@ The tone is Piss Legends: toilet humor, cheeky copy, cartoon gross-out. The limi
 | `--stink` | `#8DB33A` | stink lines |
 | `--censor-a/b` | `#F48FB1` / `#9E9E9E` | censor mosaic |
 
-**Stream:** three strokes on the same path, round caps and joins: edge 15 px, pee 9 px, shine 2.5 px offset 2 px up. Add drips (teardrops) falling from the stream every ~3 world units, plus a splash at the stop point. On a miss, show a yellow splash on the obstacle. While aiming again, the missed path stays as a faded dashed edge-colored line until the next shot.
+**Stream:** three strokes on the same path, round caps and joins: edge 15 px, pee 9 px, shine 2.5 px offset 2 px up. The highlight has gaps that travel along the stream, so it seems to flow. The ribbon itself always lies exactly on the graph: no waves, no wobble. Add drips (teardrops) falling from the stream every ~3 world units, plus a splash at the stop point. On a miss, show a yellow splash on the obstacle. While aiming again, the missed path stays as a faded dashed edge-colored line until the next shot.
+
+**Drops and puddles** (decoration only, `src/render/`): the tip throws off small drops. Every drop falls to the ground or on top of the box below it and leaves a short ring. The splash flies back towards the stream, and pee runs down on an obstacle that was hit. After a miss, pee falls from the stop point and a puddle spreads below it; it stays until the next shot. No puddle after a win ("Not a single drop on the floor") or when the stream left the map.
+
+**Flies:** 2 or 3 around every target except the bell. They also fly while the player is aiming, and scatter when the bowl is hit.
+
+**Mascot reactions:** relieved after a win (red cheek, sighs), embarrassed after a miss (wide eye, crooked mouth, sweat). Drawn over the face only; the censor box never moves.
+
+**Shake:** the playfield shakes for 0.4 s after a miss, not with `prefers-reduced-motion`.
 
 ## Fonts
 - Titles / buttons: **Fredoka SemiBold**
@@ -68,9 +76,11 @@ Every text in `src/ui/copy.ts` must be in the tables below, word for word (a tes
 | Fire button | PISS! |
 | Grid toggle | GRID ON · GRID OFF |
 | Grid toggle tooltip | Real ones eyeball it. |
+| Sound toggle | SOUND ON · SOUND OFF |
+| Settings, sound | Sound · Splashing, jingles and shame. |
 | No-grid win badge | EYEBALLED IT |
 | Tiers | Tutorial · Easy · Medium · Hard · Final |
-| Boss levels (tooltip of the tier chip and of the skull on the world map) | BOSS: hold it in |
+| Boss levels (intro before the level, tooltip of the tier chip and of the skull on the world map) | BOSS: hold it in |
 | Boss mark after the tier (`#10 MEDIUM BOSS`) | BOSS |
 | Locked level | Hold it. Clear the previous level first. |
 | Energy label | BLADDER PRESSURE |
@@ -82,17 +92,19 @@ Every text in `src/ui/copy.ts` must be in the tables below, word for word (a tes
 | Speech bubble (menu) | GOTTA PEE!!! |
 | Menu header | A PISSING CONTEST / BUT WITH MATH |
 | Menu badge | 01 / BLADDER ARCADE |
-| Menu buttons | Play · Level Editor · Leaderboard · Settings |
+| Menu buttons | Play · Settings |
 | Menu picture label | THE GOLDEN THRONE |
 | Menu footer | ✦ AIM WITH ALGEBRA, NOT WITH HOPE |
 | Back buttons | ‹ Menu · ‹ Map |
 | World map label · title | CAMPAIGN / FIELD GUIDE · World Map |
 | World map footer | Earn stars. Hold it in. Unlock the next toilet. · NEXT UP |
+| World map, box under a cleared level (`18 chars`, a dash for a win without a saved formula) | Shortest formula |
 | World map, other | ✦ THE PEE TRAIL · STARS · WORLD · locked |
 | World taglines, 1 to 4 | THE URINAL TRIALS · THE CRATE SOAKER · THE BUSH WATERER · THE FINAL FLUSH |
 | World status | CLEARED · CURRENT WORLD · LOCKED |
 | Settings, grid | Grid · Lines, axes and numbers on the playfield. Shortcut: G · Win with it off to earn the EYEBALLED IT badge. |
 | Gameplay, other | PREVIEW · Clear · Playfield |
+| On-screen math keyboard (for screen readers) | Math keyboard · Cursor left · Cursor right · Delete |
 | Result modals, label (`LEVEL 2-2 / SUCCESS`) | LEVEL · SUCCESS · TRY AGAIN |
 | Result modals, buttons | Next · Retry · Share · Hint |
 | Win modal header · badge | BLADDER EMPTIED · ✦ BOWL HIT |

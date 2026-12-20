@@ -24,7 +24,9 @@ The pause button in `03 / Gameplay` is not in the game: its place shows the tier
 
 The game header also has a `‹ Map` button on the left that is not in the frame. Both result modals also have a `‹ Map` button, and the win modal has an `EYEBALLED IT` badge next to the `LEVEL … / SUCCESS` label after a win with the grid off. Such a level gets a yellow eye badge on its node in the world map. The lose modal's badge and reason heading change with the lose reason (the frame only shows the crates), and Hint swaps the comment line for the level's hint.
 
-The world map nodes also show the level's tier and, on bosses, a skull, so the nodes and world cards are 20 px taller than in the frame. The Settings screen has no frame: it reuses the bars, the paper and `Toggle / Grid`.
+The world map nodes also show the level's tier and, on bosses, a skull, so the nodes are 20 px taller than in the frame. A box under every cleared node shows the length of the shortest winning formula; the world cards are 52 px taller to fit both. The menu has no Level Editor and Leaderboard buttons. The Settings screen has no frame: it reuses the bars, the paper and `Toggle / Grid`.
+
+Also not in Figma: the sound button in the gameplay header, the "BOSS: hold it in" intro over the playfield, the math keyboard on touch screens, and all portrait and phone layouts (`src/ui/mobile.css`).
 
 Layers named `OLD … (hidden)` are the old water-gun mascots. Ignore them.
 

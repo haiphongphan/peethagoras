@@ -13,7 +13,7 @@ import type { Call } from './fakeCanvas.ts'
 
 function frame(scene: Partial<Scene> & Pick<Scene, 'level'>): Call[] {
   const { ctx, calls } = recordingContext()
-  drawFrame(ctx, fakeSprites, { gridOn: true, shot: null, lastMiss: null, ...scene })
+  drawFrame(ctx, fakeSprites, { gridOn: true, shot: null, lastMiss: null, clock: 0, ...scene })
   return calls
 }
 
@@ -61,7 +61,7 @@ describe('GRID toggle', () => {
 describe('wide view', () => {
   it.each(['1-1', '2-1', '3-1', '4-1'])('%s fills the space beside the map with background and ground', (id) => {
     const { ctx, calls } = recordingContext()
-    drawFrame(ctx, fakeSprites, { level: getLevel(id), gridOn: true, shot: null, lastMiss: null }, { left: -450, right: 1730, bottom: 900 })
+    drawFrame(ctx, fakeSprites, { level: getLevel(id), gridOn: true, shot: null, lastMiss: null, clock: 0 }, { left: -450, right: 1730, bottom: 900 })
     const full = calls.filter(({ name, args }) => name === 'roundRect' && args[0] === -450 && args[2] === 2180)
     expect(full).toHaveLength(2)
     expect(calls).not.toContainEqual({ name: 'set fillStyle', args: [undefined] })
@@ -92,7 +92,7 @@ describe('shot', () => {
 
 describe('last miss', () => {
   const level = getLevel('2-2')
-  const lastMiss = shoot(level, '0').path
+  const lastMiss = createPlayback(level, shoot(level, '0'))
   const dashes = (calls: Call[]) => calls.filter(({ name }) => name === 'setLineDash')
 
   it('is a dashed line while aiming', () => {
@@ -103,6 +103,37 @@ describe('last miss', () => {
   it('makes room for a running shot', () => {
     const shot = { playback: createPlayback(level, shoot(level, '0')), elapsed: 0.1 }
     expect(frame({ level, shot, lastMiss })).toEqual(frame({ level, shot }))
+  })
+})
+
+describe('puddle', () => {
+  const puddles = (calls: Call[]) => images(calls).filter((name) => name === 'puddle').length
+  const level = getLevel('2-2')
+  const end = (expr: string) => {
+    const playback = createPlayback(level, shoot(level, expr))
+    return { level, shot: { playback, elapsed: playback.duration + 2 } }
+  }
+
+  it('joins the one under the stool after a miss, and stays while aiming again', () => {
+    expect(puddles(frame(end('0')))).toBe(2)
+    expect(puddles(frame({ level, lastMiss: end('0').shot.playback }))).toBe(2)
+  })
+
+  it('does not appear after a win: not a single drop on the floor', () => {
+    expect(puddles(frame(end(level.solution)))).toBe(1)
+  })
+})
+
+describe('flies', () => {
+  const flies = (calls: Call[]) => images(calls).filter((name) => name === 'fly').length
+
+  it.each(LEVELS.map((level) => [level.id, level] as const))('%s has flies unless the target is a bell', (_, level) => {
+    expect(flies(frame({ level })) > 0).toBe(level.target.type !== 'bell')
+  })
+
+  it('move while the player is aiming', () => {
+    const level = getLevel('1-1')
+    expect(frame({ level, clock: 1 })).not.toEqual(frame({ level, clock: 2 }))
   })
 })
 
